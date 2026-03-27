@@ -1,22 +1,21 @@
-
 "use client"
 
 import Image from "next/image"
 import Link from "next/link"
 import { Card, CardContent } from "@/components/ui/card"
 import { Calendar, Clock, ArrowRight } from "lucide-react"
-import { PlaceHolderImages } from "@/lib/placeholder-images"
+import { getBakeryImage } from "@/lib/placeholder-images"
 
 export default function EventsBlogsPage() {
   const events = [
-    { title: "Cupcake Decorating Workshop", date: "June 15, 2024", time: "11:00 AM", image: PlaceHolderImages.find(i => i.id === 'workshop-1')?.imageUrl },
-    { title: "Artisan Bread Making", date: "June 22, 2024", time: "2:00 PM", image: PlaceHolderImages.find(i => i.id === 'bread-1')?.imageUrl },
+    { title: "Cupcake Decorating Workshop", date: "June 15, 2024", time: "11:00 AM", image: getBakeryImage('workshop-1') },
+    { title: "Artisan Bread Making", date: "June 22, 2024", time: "2:00 PM", image: getBakeryImage('bread-1') },
   ]
 
   const blogs = [
-    { title: "5 Tips for the Perfect Fluffy Sponge", date: "May 12, 2024", image: PlaceHolderImages.find(i => i.id === 'blog-1')?.imageUrl },
-    { title: "Why We Use Belgian Chocolate", date: "May 20, 2024", image: PlaceHolderImages.find(i => i.id === 'choc-1')?.imageUrl },
-    { title: "The History of the Macaron", date: "June 01, 2024", image: PlaceHolderImages.find(i => i.id === 'mac-1')?.imageUrl },
+    { title: "5 Tips for the Perfect Fluffy Sponge", date: "May 12, 2024", image: getBakeryImage('blog-1') },
+    { title: "Why We Use Belgian Chocolate", date: "May 20, 2024", image: getBakeryImage('choc-1') },
+    { title: "The History of the Macaron", date: "June 01, 2024", image: getBakeryImage('mac-1') },
   ]
 
   return (
@@ -33,7 +32,7 @@ export default function EventsBlogsPage() {
           {events.map((event, i) => (
             <Card key={i} className="overflow-hidden group cursor-pointer border-none shadow-sm hover:shadow-xl transition-all bg-white">
               <div className="relative h-64">
-                <Image src={event.image || "/logo.jpg"} alt={event.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                <Image src={event.image} alt={event.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" sizes="(max-width: 768px) 100vw, 50vw" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 <div className="absolute bottom-6 left-6 text-white space-y-2">
                   <h3 className="text-2xl font-headline font-bold">{event.title}</h3>
@@ -60,7 +59,7 @@ export default function EventsBlogsPage() {
           {blogs.map((blog, i) => (
             <Card key={i} className="overflow-hidden group border-none shadow-sm hover:shadow-lg transition-all bg-white flex flex-col">
               <div className="relative h-56">
-                <Image src={blog.image || "/logo.jpg"} alt={blog.title} fill className="object-cover" />
+                <Image src={blog.image} alt={blog.title} fill className="object-cover" sizes="(max-width: 768px) 100vw, 33vw" />
               </div>
               <CardContent className="p-6 flex flex-col flex-grow">
                 <p className="text-primary text-xs font-bold mb-2 uppercase tracking-widest">{blog.date}</p>

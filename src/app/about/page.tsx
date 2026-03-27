@@ -1,6 +1,5 @@
-
 import Image from "next/image"
-import { PlaceHolderImages } from "@/lib/placeholder-images"
+import { getBakeryImage } from "@/lib/placeholder-images"
 import { Heart, ShieldCheck, MapPin, Phone, Instagram } from "lucide-react"
 
 export default function AboutPage() {
@@ -20,10 +19,11 @@ export default function AboutPage() {
           </div>
           <div className="relative h-[500px] rounded-3xl overflow-hidden shadow-2xl">
             <Image
-              src={PlaceHolderImages.find(i => i.id === 'hero-cake')?.imageUrl || ""}
+              src={getBakeryImage('hero-cake')}
               alt="Bakery Interior"
               fill
               className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 50vw"
             />
           </div>
         </div>

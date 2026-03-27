@@ -1,4 +1,3 @@
-
 "use client"
 
 import * as React from "react"
@@ -11,7 +10,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { PlaceHolderImages } from "@/lib/placeholder-images"
+import { getBakeryImage } from "@/lib/placeholder-images"
 import { aiCustomCakeAssistant } from "@/ai/flows/ai-custom-cake-assistant"
 import { useToast } from "@/hooks/use-toast"
 import { Loader2, Wand2, Upload } from "lucide-react"
@@ -92,10 +91,10 @@ export default function CustomCakesPage() {
 
           <div className="grid grid-cols-2 gap-4">
             <div className="relative h-64 rounded-2xl overflow-hidden shadow-lg transform -rotate-2">
-              <Image src={PlaceHolderImages.find(i => i.id === 'gallery-1')?.imageUrl || ""} alt="Design 1" fill className="object-cover" />
+              <Image src={getBakeryImage('gallery-1')} alt="Design 1" fill className="object-cover" sizes="(max-width: 768px) 50vw, 25vw" />
             </div>
             <div className="relative h-64 rounded-2xl overflow-hidden shadow-lg transform rotate-2 translate-y-8">
-              <Image src={PlaceHolderImages.find(i => i.id === 'hero-cake')?.imageUrl || ""} alt="Design 2" fill className="object-cover" />
+              <Image src={getBakeryImage('hero-cake')} alt="Design 2" fill className="object-cover" sizes="(max-width: 768px) 50vw, 25vw" />
             </div>
           </div>
 
