@@ -1,4 +1,3 @@
-
 "use client"
 
 import * as React from "react"
@@ -7,14 +6,14 @@ import { PlaceHolderImages } from "@/lib/placeholder-images"
 import { Badge } from "@/components/ui/badge"
 
 const galleryItems = [
-  { id: 1, category: "Wedding Cakes", image: PlaceHolderImages.find(i => i.id === 'hero-cake')?.imageUrl },
-  { id: 2, category: "Birthday Cakes", image: PlaceHolderImages.find(i => i.id === 'bday-1')?.imageUrl },
-  { id: 3, category: "Custom Designs", image: PlaceHolderImages.find(i => i.id === 'gallery-1')?.imageUrl },
-  { id: 4, category: "Wedding Cakes", image: PlaceHolderImages.find(i => i.id === 'wed-2')?.imageUrl },
-  { id: 5, category: "Custom Designs", image: PlaceHolderImages.find(i => i.id === 'cust-2')?.imageUrl },
-  { id: 6, category: "Birthday Cakes", image: PlaceHolderImages.find(i => i.id === 'bday-2')?.imageUrl },
-  { id: 7, category: "Cupcakes", image: PlaceHolderImages.find(i => i.id === 'cupcake-1')?.imageUrl },
-  { id: 8, category: "Pastries", image: PlaceHolderImages.find(i => i.id === 'pastry-1')?.imageUrl },
+  { id: 1, category: "Wedding Cakes", image: PlaceHolderImages.find(i => i.id === 'hero-cake')?.imageUrl || "/logo.jpg" },
+  { id: 2, category: "Birthday Cakes", image: PlaceHolderImages.find(i => i.id === 'bday-1')?.imageUrl || "/logo.jpg" },
+  { id: 3, category: "Custom Designs", image: PlaceHolderImages.find(i => i.id === 'gallery-1')?.imageUrl || "/logo.jpg" },
+  { id: 4, category: "Wedding Cakes", image: PlaceHolderImages.find(i => i.id === 'wed-2')?.imageUrl || "/logo.jpg" },
+  { id: 5, category: "Custom Designs", image: PlaceHolderImages.find(i => i.id === 'cust-2')?.imageUrl || "/logo.jpg" },
+  { id: 6, category: "Birthday Cakes", image: PlaceHolderImages.find(i => i.id === 'bday-2')?.imageUrl || "/logo.jpg" },
+  { id: 7, category: "Cupcakes", image: PlaceHolderImages.find(i => i.id === 'cupcake-1')?.imageUrl || "/logo.jpg" },
+  { id: 8, category: "Pastries", image: PlaceHolderImages.find(i => i.id === 'pastry-1')?.imageUrl || "/logo.jpg" },
 ]
 
 export default function GalleryPage() {
@@ -48,7 +47,7 @@ export default function GalleryPage() {
         {filteredItems.map((item) => (
           <div key={item.id} className="group relative aspect-square rounded-2xl overflow-hidden cursor-pointer shadow-sm hover:shadow-2xl transition-all duration-500">
             <Image
-              src={item.image || "/logo.jpg"}
+              src={item.image}
               alt={item.category}
               fill
               className="object-cover transition-transform duration-700 group-hover:scale-110"

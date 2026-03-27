@@ -1,4 +1,3 @@
-
 import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
@@ -8,9 +7,9 @@ import { PlaceHolderImages } from "@/lib/placeholder-images"
 
 export default function Home() {
   const featuredCakes = [
-    { name: "Chocolate Truffle", price: "₹1,200", image: PlaceHolderImages.find(img => img.id === 'featured-cake-1')?.imageUrl },
-    { name: "Strawberry Delight", price: "₹1,400", image: PlaceHolderImages.find(img => img.id === 'featured-cake-2')?.imageUrl },
-    { name: "Vanilla Bean", price: "₹1,000", image: PlaceHolderImages.find(img => img.id === 'hero-cake')?.imageUrl },
+    { name: "Chocolate Truffle", price: "₹1,200", image: PlaceHolderImages.find(img => img.id === 'featured-cake-1')?.imageUrl || "/logo.jpg" },
+    { name: "Strawberry Delight", price: "₹1,400", image: PlaceHolderImages.find(img => img.id === 'featured-cake-2')?.imageUrl || "/logo.jpg" },
+    { name: "Vanilla Bean", price: "₹1,000", image: PlaceHolderImages.find(img => img.id === 'hero-cake')?.imageUrl || "/logo.jpg" },
   ]
 
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero-cake')?.imageUrl || "/logo.jpg"
@@ -87,7 +86,7 @@ export default function Home() {
               <Card key={i} className="overflow-hidden group border-none shadow-md hover:shadow-2xl transition-all duration-300">
                 <div className="relative h-64 overflow-hidden">
                   <Image
-                    src={cake.image || "/logo.jpg"}
+                    src={cake.image}
                     alt={cake.name}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-110"
