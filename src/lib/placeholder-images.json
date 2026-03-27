@@ -3,103 +3,103 @@
     {
       "id": "hero-cake",
       "description": "Elegant multi-tier wedding cake",
-      "imageUrl": "/cake6.jpg",
+      "imageUrl": "/cake6.png",
       "imageHint": "wedding cake"
     },
     {
       "id": "featured-cake-1",
       "description": "Velvety chocolate truffle cake",
-      "imageUrl": "/chocklet-cake.jpg",
+      "imageUrl": "/chocklet-cake.png",
       "imageHint": "chocolate cake"
     },
     {
       "id": "featured-cake-2",
       "description": "Fresh strawberry cream cake",
-      "imageUrl": "/cake5.jpg",
+      "imageUrl": "/cake5.png",
       "imageHint": "strawberry cake"
     },
     {
       "id": "pastry-1",
       "description": "Flaky buttery croissants",
-      "imageUrl": "/pastry1.jpg",
+      "imageUrl": "/pastry1.png",
       "imageHint": "croissant"
     },
     {
       "id": "cupcake-1",
       "description": "Assorted gourmet cupcakes",
-      "imageUrl": "/cupcake1.jpg",
+      "imageUrl": "/cupcake1.png",
       "imageHint": "cupcakes"
     },
     {
       "id": "workshop-1",
       "description": "Baking workshop",
-      "imageUrl": "/workshop1.jpg",
+      "imageUrl": "/workshop1.png",
       "imageHint": "baking workshop"
     },
     {
       "id": "blog-1",
       "description": "Baking ingredients",
-      "imageUrl": "/blog1.jpg",
+      "imageUrl": "/blog1.png",
       "imageHint": "baking ingredients"
     },
     {
       "id": "gallery-1",
       "description": "Modern cake design",
-      "imageUrl": "/gal1.jpg",
+      "imageUrl": "/gal1.png",
       "imageHint": "modern cake"
     },
     {
       "id": "brownie",
       "description": "Sea salt brownie",
-      "imageUrl": "/brownie.jpg",
+      "imageUrl": "/brownie.png",
       "imageHint": "brownie"
     },
     {
       "id": "bday-1",
       "description": "Birthday cake",
-      "imageUrl": "/bday1.jpg",
+      "imageUrl": "/bday1.png",
       "imageHint": "birthday cake"
     },
     {
       "id": "bday-2",
       "description": "Kids cake",
-      "imageUrl": "/bday2.jpg",
+      "imageUrl": "/bday2.png",
       "imageHint": "kids cake"
     },
     {
       "id": "wed-2",
       "description": "Wedding cake design",
-      "imageUrl": "/wed2.jpg",
+      "imageUrl": "/wed2.png",
       "imageHint": "wedding cake"
     },
     {
       "id": "cust-2",
       "description": "Custom artistic cake",
-      "imageUrl": "/cust2.jpg",
+      "imageUrl": "/cust2.png",
       "imageHint": "custom cake"
     },
     {
       "id": "bread-1",
       "description": "Artisan bread",
-      "imageUrl": "/bread.jpg",
+      "imageUrl": "/bread.png",
       "imageHint": "bread"
     },
     {
       "id": "choc-1",
       "description": "Chocolate",
-      "imageUrl": "/choc.jpg",
+      "imageUrl": "/choc.png",
       "imageHint": "chocolate"
     },
     {
       "id": "mac-1",
       "description": "French macarons",
-      "imageUrl": "/mac.jpg",
+      "imageUrl": "/mac.png",
       "imageHint": "macarons"
     },
     {
       "id": "rv-1",
       "description": "Red velvet",
-      "imageUrl": "/rv.jpg",
+      "imageUrl": "/rv.png",
       "imageHint": "red velvet"
     }
   ]

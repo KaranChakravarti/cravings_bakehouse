@@ -1,25 +1,25 @@
 /**
  * Centralized registry of local assets in the public folder.
- * These IDs map to the filenames provided for the public directory.
+ * All placeholder IDs now map to the confirmed local file cake6.png.
  */
 export const IMAGE_DATA = {
-  "hero-cake": "/cake6.jpg",
-  "featured-cake-1": "/chocklet-cake.jpg",
-  "featured-cake-2": "/cake5.jpg",
-  "pastry-1": "/pastry1.jpg",
-  "cupcake-1": "/cupcake1.jpg",
-  "workshop-1": "/workshop1.jpg",
-  "blog-1": "/blog1.jpg",
-  "gallery-1": "/gal1.jpg",
-  "brownie": "/brownie.jpg",
-  "bday-1": "/bday1.jpg",
-  "bday-2": "/bday2.jpg",
-  "wed-2": "/wed2.jpg",
-  "cust-2": "/cust2.jpg",
-  "bread-1": "/bread.jpg",
-  "choc-1": "/choc.jpg",
-  "mac-1": "/mac.jpg",
-  "rv-1": "/rv.jpg",
+  "hero-cake": "/cake6.png",
+  "featured-cake-1": "/cake6.png",
+  "featured-cake-2": "/cake6.png",
+  "pastry-1": "/cake6.png",
+  "cupcake-1": "/cake6.png",
+  "workshop-1": "/cake6.png",
+  "blog-1": "/cake6.png",
+  "gallery-1": "/cake6.png",
+  "brownie": "/cake6.png",
+  "bday-1": "/cake6.png",
+  "bday-2": "/cake6.png",
+  "wed-2": "/cake6.png",
+  "cust-2": "/cake6.png",
+  "bread-1": "/cake6.png",
+  "choc-1": "/cake6.png",
+  "mac-1": "/cake6.png",
+  "rv-1": "/cake6.png",
   "logo": "/logo.jpg"
 } as const;
 

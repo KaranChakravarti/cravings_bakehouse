@@ -1,113 +1,106 @@
-
 {
   "placeholderImages": [
     {
       "id": "hero-cake",
-      "description": "Elegant multi-tier wedding cake",
-      "imageUrl": "/cake6.jpg",
-      "imageHint": "wedding cake"
+      "description": "Bakery item",
+      "imageUrl": "/cake6.png",
+      "imageHint": "cake"
     },
     {
       "id": "featured-cake-1",
-      "description": "Chocolate truffle cake",
-      "imageUrl": "/chocklet-cake.jpg",
-      "imageHint": "chocolate cake"
+      "description": "Bakery item",
+      "imageUrl": "/cake6.png",
+      "imageHint": "cake"
     },
     {
       "id": "featured-cake-2",
-      "description": "Strawberry cream cake",
-      "imageUrl": "/cake5.jpg",
-      "imageHint": "strawberry cake"
+      "description": "Bakery item",
+      "imageUrl": "/cake6.png",
+      "imageHint": "cake"
     },
     {
       "id": "pastry-1",
-      "description": "Buttery croissants",
-      "imageUrl": "/pastry1.jpg",
-      "imageHint": "croissant"
+      "description": "Bakery item",
+      "imageUrl": "/cake6.png",
+      "imageHint": "pastry"
     },
     {
       "id": "cupcake-1",
-      "description": "Gourmet cupcakes",
-      "imageUrl": "/cupcake1.jpg",
-      "imageHint": "cupcakes"
+      "description": "Bakery item",
+      "imageUrl": "/cake6.png",
+      "imageHint": "cupcake"
     },
     {
       "id": "workshop-1",
-      "description": "Baking workshop",
-      "imageUrl": "/workshop1.jpg",
-      "imageHint": "baking workshop"
+      "description": "Bakery item",
+      "imageUrl": "/cake6.png",
+      "imageHint": "workshop"
     },
     {
       "id": "blog-1",
-      "description": "Ingredients",
-      "imageUrl": "/blog1.jpg",
-      "imageHint": "baking ingredients"
+      "description": "Bakery item",
+      "imageUrl": "/cake6.png",
+      "imageHint": "blog"
     },
     {
       "id": "gallery-1",
-      "description": "Modern cake design",
-      "imageUrl": "/gal1.jpg",
-      "imageHint": "modern cake"
+      "description": "Bakery item",
+      "imageUrl": "/cake6.png",
+      "imageHint": "design"
     },
     {
       "id": "brownie",
-      "description": "Sea salt brownie",
-      "imageUrl": "/brownie.jpg",
+      "description": "Bakery item",
+      "imageUrl": "/cake6.png",
       "imageHint": "brownie"
     },
     {
       "id": "bday-1",
-      "description": "Birthday cake design",
-      "imageUrl": "/bday1.jpg",
-      "imageHint": "birthday cake"
+      "description": "Bakery item",
+      "imageUrl": "/cake6.png",
+      "imageHint": "birthday"
     },
     {
       "id": "bday-2",
-      "description": "Kids birthday cake",
-      "imageUrl": "/bday2.jpg",
-      "imageHint": "kids cake"
+      "description": "Bakery item",
+      "imageUrl": "/cake6.png",
+      "imageHint": "kids"
     },
     {
       "id": "wed-2",
-      "description": "Traditional wedding cake",
-      "imageUrl": "/wed2.jpg",
-      "imageHint": "wedding cake"
+      "description": "Bakery item",
+      "imageUrl": "/cake6.png",
+      "imageHint": "wedding"
     },
     {
       "id": "cust-2",
-      "description": "Custom artistic cake",
-      "imageUrl": "/cust2.jpg",
-      "imageHint": "custom cake"
+      "description": "Bakery item",
+      "imageUrl": "/cake6.png",
+      "imageHint": "custom"
     },
     {
       "id": "bread-1",
-      "description": "Artisan bread",
-      "imageUrl": "/bread.jpg",
+      "description": "Bakery item",
+      "imageUrl": "/cake6.png",
       "imageHint": "bread"
     },
     {
       "id": "choc-1",
-      "description": "Chocolate ingredients",
-      "imageUrl": "/choc.jpg",
+      "description": "Bakery item",
+      "imageUrl": "/cake6.png",
       "imageHint": "chocolate"
     },
     {
       "id": "mac-1",
-      "description": "French macarons",
-      "imageUrl": "/mac.jpg",
+      "description": "Bakery item",
+      "imageUrl": "/cake6.png",
       "imageHint": "macarons"
     },
     {
       "id": "rv-1",
-      "description": "Red velvet pastry",
-      "imageUrl": "/rv.jpg",
+      "description": "Bakery item",
+      "imageUrl": "/cake6.png",
       "imageHint": "red velvet"
-    },
-    {
-      "id": "logo",
-      "description": "Cravings Logo",
-      "imageUrl": "/logo.jpg",
-      "imageHint": "bakery logo"
     }
   ]
 }
