@@ -1,0 +1,53 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-cake",
+      "description": "Elegant multi-tier wedding cake with floral decorations",
+      "imageUrl": "https://picsum.photos/seed/bakery1/1200/800",
+      "imageHint": "wedding cake"
+    },
+    {
+      "id": "featured-cake-1",
+      "description": "Velvety chocolate truffle cake",
+      "imageUrl": "https://picsum.photos/seed/cake2/600/400",
+      "imageHint": "chocolate cake"
+    },
+    {
+      "id": "featured-cake-2",
+      "description": "Fresh strawberry cream cake",
+      "imageUrl": "https://picsum.photos/seed/cake3/600/400",
+      "imageHint": "strawberry cake"
+    },
+    {
+      "id": "pastry-1",
+      "description": "Flaky buttery croissants",
+      "imageUrl": "https://picsum.photos/seed/pastry1/600/400",
+      "imageHint": "croissant"
+    },
+    {
+      "id": "cupcake-1",
+      "description": "Assorted gourmet cupcakes",
+      "imageUrl": "https://picsum.photos/seed/cupcake1/600/400",
+      "imageHint": "cupcakes"
+    },
+    {
+      "id": "workshop-1",
+      "description": "People enjoying a baking workshop",
+      "imageUrl": "https://picsum.photos/seed/workshop1/800/600",
+      "imageHint": "baking workshop"
+    },
+    {
+      "id": "blog-1",
+      "description": "Ingredients for a perfect cake",
+      "imageUrl": "https://picsum.photos/seed/blog1/800/600",
+      "imageHint": "baking ingredients"
+    },
+    {
+      "id": "gallery-1",
+      "description": "Minimalist modern cake design",
+      "imageUrl": "https://picsum.photos/seed/gal1/800/800",
+      "imageHint": "modern cake"
+    }
+  ]
+}
