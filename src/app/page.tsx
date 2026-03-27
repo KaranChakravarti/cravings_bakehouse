@@ -1,3 +1,4 @@
+
 import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
@@ -12,7 +13,8 @@ export default function Home() {
     { name: "Vanilla Bean", price: "₹1,000", image: PlaceHolderImages.find(img => img.id === 'hero-cake')?.imageUrl },
   ]
 
-  const heroImage = PlaceHolderImages.find(img => img.id === 'hero-cake')?.imageUrl || "https://picsum.photos/seed/hero/1200/800"
+  // Robust fallback for the hero image to prevent preloading errors
+  const heroImage = PlaceHolderImages.find(img => img.id === 'hero-cake')?.imageUrl || "/logo.jpg"
 
   return (
     <div className="flex flex-col w-full">
@@ -87,7 +89,7 @@ export default function Home() {
               <Card key={i} className="overflow-hidden group border-none shadow-md hover:shadow-2xl transition-all duration-300">
                 <div className="relative h-64 overflow-hidden">
                   <Image
-                    src={cake.image || "https://picsum.photos/seed/placeholder-cake/600/400"}
+                    src={cake.image || "/logo.jpg"}
                     alt={cake.name}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-110"

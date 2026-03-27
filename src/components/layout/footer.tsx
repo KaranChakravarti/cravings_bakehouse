@@ -1,6 +1,7 @@
 
 import Link from "next/link"
-import { Cake, Instagram, Facebook, Twitter, Mail, Phone, MapPin } from "lucide-react"
+import Image from "next/image"
+import { Instagram, Facebook, Twitter, Mail, Phone, MapPin } from "lucide-react"
 
 export function Footer() {
   return (
@@ -10,7 +11,14 @@ export function Footer() {
           {/* Brand Info */}
           <div className="space-y-4">
             <Link href="/" className="flex items-center space-x-2">
-              <Cake className="h-8 w-8 text-primary" />
+              <div className="relative h-8 w-8 overflow-hidden rounded-full border border-primary/50">
+                <Image 
+                  src="/logo.jpg" 
+                  alt="Cravings Logo" 
+                  fill 
+                  className="object-cover"
+                />
+              </div>
               <span className="font-headline text-2xl font-bold tracking-tight">
                 Cravings BakeHouse
               </span>
