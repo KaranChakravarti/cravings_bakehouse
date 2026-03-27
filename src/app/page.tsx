@@ -1,4 +1,3 @@
-
 import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
@@ -13,16 +12,19 @@ export default function Home() {
     { name: "Vanilla Bean", price: "₹1,000", image: PlaceHolderImages.find(img => img.id === 'hero-cake')?.imageUrl },
   ]
 
+  const heroImage = PlaceHolderImages.find(img => img.id === 'hero-cake')?.imageUrl || "https://picsum.photos/seed/hero/1200/800"
+
   return (
     <div className="flex flex-col w-full">
       {/* Hero Section */}
       <section className="relative h-[80vh] w-full flex items-center justify-center overflow-hidden">
         <Image
-          src={PlaceHolderImages.find(img => img.id === 'hero-cake')?.imageUrl || ""}
+          src={heroImage}
           alt="Hero Cake"
           fill
           className="object-cover brightness-75"
           priority
+          data-ai-hint="wedding cake"
         />
         <div className="relative z-10 text-center text-white px-4 space-y-6 max-w-4xl">
           <h1 className="font-headline text-5xl md:text-7xl font-bold drop-shadow-lg animate-in fade-in slide-in-from-bottom-4 duration-1000">
@@ -85,10 +87,11 @@ export default function Home() {
               <Card key={i} className="overflow-hidden group border-none shadow-md hover:shadow-2xl transition-all duration-300">
                 <div className="relative h-64 overflow-hidden">
                   <Image
-                    src={cake.image || "/placeholder.svg"}
+                    src={cake.image || "https://picsum.photos/seed/placeholder-cake/600/400"}
                     alt={cake.name}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-110"
+                    data-ai-hint="cake"
                   />
                   <div className="absolute top-4 right-4 bg-accent text-white px-3 py-1 rounded-full text-sm font-bold">
                     {cake.price}
