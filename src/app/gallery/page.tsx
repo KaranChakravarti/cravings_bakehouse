@@ -2,18 +2,18 @@
 
 import * as React from "react"
 import Image from "next/image"
-import { PlaceHolderImages } from "@/lib/placeholder-images"
+import { getBakeryImage } from "@/lib/placeholder-images"
 import { Badge } from "@/components/ui/badge"
 
 const galleryItems = [
-  { id: 1, category: "Wedding Cakes", image: PlaceHolderImages.find(i => i.id === 'hero-cake')?.imageUrl || "/logo.jpg" },
-  { id: 2, category: "Birthday Cakes", image: PlaceHolderImages.find(i => i.id === 'bday-1')?.imageUrl || "/logo.jpg" },
-  { id: 3, category: "Custom Designs", image: PlaceHolderImages.find(i => i.id === 'gallery-1')?.imageUrl || "/logo.jpg" },
-  { id: 4, category: "Wedding Cakes", image: PlaceHolderImages.find(i => i.id === 'wed-2')?.imageUrl || "/logo.jpg" },
-  { id: 5, category: "Custom Designs", image: PlaceHolderImages.find(i => i.id === 'cust-2')?.imageUrl || "/logo.jpg" },
-  { id: 6, category: "Birthday Cakes", image: PlaceHolderImages.find(i => i.id === 'bday-2')?.imageUrl || "/logo.jpg" },
-  { id: 7, category: "Cupcakes", image: PlaceHolderImages.find(i => i.id === 'cupcake-1')?.imageUrl || "/logo.jpg" },
-  { id: 8, category: "Pastries", image: PlaceHolderImages.find(i => i.id === 'pastry-1')?.imageUrl || "/logo.jpg" },
+  { id: 1, category: "Wedding Cakes", image: getBakeryImage('hero-cake') },
+  { id: 2, category: "Birthday Cakes", image: getBakeryImage('bday-1') },
+  { id: 3, category: "Custom Designs", image: getBakeryImage('gallery-1') },
+  { id: 4, category: "Wedding Cakes", image: getBakeryImage('wed-2') },
+  { id: 5, category: "Custom Designs", image: getBakeryImage('cust-2') },
+  { id: 6, category: "Birthday Cakes", image: getBakeryImage('bday-2') },
+  { id: 7, category: "Cupcakes", image: getBakeryImage('cupcake-1') },
+  { id: 8, category: "Pastries", image: getBakeryImage('pastry-1') },
 ]
 
 export default function GalleryPage() {
@@ -45,12 +45,13 @@ export default function GalleryPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {filteredItems.map((item) => (
-          <div key={item.id} className="group relative aspect-square rounded-2xl overflow-hidden cursor-pointer shadow-sm hover:shadow-2xl transition-all duration-500">
+          <div key={item.id} className="group relative aspect-square rounded-2xl overflow-hidden cursor-pointer shadow-sm hover:shadow-2xl transition-all duration-500 bg-white">
             <Image
               src={item.image}
               alt={item.category}
               fill
               className="object-cover transition-transform duration-700 group-hover:scale-110"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             />
             <div className="absolute inset-0 bg-accent/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
               <Badge className="bg-white text-accent text-lg py-1 px-4 rounded-full font-headline">{item.category}</Badge>

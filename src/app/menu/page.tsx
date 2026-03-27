@@ -2,19 +2,19 @@
 
 import * as React from "react"
 import Image from "next/image"
-import { PlaceHolderImages } from "@/lib/placeholder-images"
+import { getBakeryImage } from "@/lib/placeholder-images"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 
 const products = [
-  { id: 1, name: "Belgian Chocolate Cake", category: "cakes", price: "₹1,500", desc: "Rich and decadent dark chocolate layers.", image: PlaceHolderImages.find(i => i.id === 'featured-cake-1')?.imageUrl || "/logo.jpg" },
-  { id: 2, name: "Fresh Fruit Gateau", category: "cakes", price: "₹1,800", desc: "Light sponge with fresh seasonal fruits.", image: PlaceHolderImages.find(i => i.id === 'featured-cake-2')?.imageUrl || "/logo.jpg" },
-  { id: 3, name: "Butter Croissant", category: "pastries", price: "₹120", desc: "Flaky, buttery French classic.", image: PlaceHolderImages.find(i => i.id === 'pastry-1')?.imageUrl || "/logo.jpg" },
-  { id: 4, name: "Blueberry Cupcake", category: "cupcakes", price: "₹95", desc: "Moist vanilla cake with blueberry filling.", image: PlaceHolderImages.find(i => i.id === 'cupcake-1')?.imageUrl || "/logo.jpg" },
-  { id: 5, name: "Sea Salt Brownie", category: "brownies", price: "₹150", desc: "Fudgy brownie with a hint of sea salt.", image: PlaceHolderImages.find(i => i.id === 'brownie')?.imageUrl || "/logo.jpg" },
-  { id: 6, name: "Red Velvet Pastry", category: "pastries", price: "₹180", desc: "Classic red velvet with cream cheese.", image: PlaceHolderImages.find(i => i.id === 'rv-1')?.imageUrl || "/logo.jpg" },
+  { id: 1, name: "Belgian Chocolate Cake", category: "cakes", price: "₹1,500", desc: "Rich and decadent dark chocolate layers.", image: getBakeryImage('featured-cake-1') },
+  { id: 2, name: "Fresh Fruit Gateau", category: "cakes", price: "₹1,800", desc: "Light sponge with fresh seasonal fruits.", image: getBakeryImage('featured-cake-2') },
+  { id: 3, name: "Butter Croissant", category: "pastries", price: "₹120", desc: "Flaky, buttery French classic.", image: getBakeryImage('pastry-1') },
+  { id: 4, name: "Blueberry Cupcake", category: "cupcakes", price: "₹95", desc: "Moist vanilla cake with blueberry filling.", image: getBakeryImage('cupcake-1') },
+  { id: 5, name: "Sea Salt Brownie", category: "brownies", price: "₹150", desc: "Fudgy brownie with a hint of sea salt.", image: getBakeryImage('brownie') },
+  { id: 6, name: "Red Velvet Pastry", category: "pastries", price: "₹180", desc: "Classic red velvet with cream cheese.", image: getBakeryImage('rv-1') },
 ]
 
 export default function MenuPage() {

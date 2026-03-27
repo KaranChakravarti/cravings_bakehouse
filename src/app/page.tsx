@@ -3,16 +3,16 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Cake, Sparkles, Heart, Star } from "lucide-react"
-import { PlaceHolderImages } from "@/lib/placeholder-images"
+import { getBakeryImage } from "@/lib/placeholder-images"
 
 export default function Home() {
   const featuredCakes = [
-    { name: "Chocolate Truffle", price: "₹1,200", image: PlaceHolderImages.find(img => img.id === 'featured-cake-1')?.imageUrl || "/logo.jpg" },
-    { name: "Strawberry Delight", price: "₹1,400", image: PlaceHolderImages.find(img => img.id === 'featured-cake-2')?.imageUrl || "/logo.jpg" },
-    { name: "Vanilla Bean", price: "₹1,000", image: PlaceHolderImages.find(img => img.id === 'hero-cake')?.imageUrl || "/logo.jpg" },
+    { name: "Chocolate Truffle", price: "₹1,200", image: getBakeryImage('featured-cake-1') },
+    { name: "Strawberry Delight", price: "₹1,400", image: getBakeryImage('featured-cake-2') },
+    { name: "Vanilla Bean", price: "₹1,000", image: getBakeryImage('hero-cake') },
   ]
 
-  const heroImage = PlaceHolderImages.find(img => img.id === 'hero-cake')?.imageUrl || "/logo.jpg"
+  const heroImage = getBakeryImage('hero-cake')
 
   return (
     <div className="flex flex-col w-full">

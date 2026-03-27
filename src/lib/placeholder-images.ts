@@ -1,111 +1,39 @@
-export type ImagePlaceholder = {
-  id: string;
-  description: string;
-  imageUrl: string;
-  imageHint: string;
+export type ImageMapping = {
+  [key: string]: string;
 };
 
-export const PlaceHolderImages: ImagePlaceholder[] = [
-  {
-    id: "hero-cake",
-    description: "Elegant multi-tier wedding cake",
-    imageUrl: "/cake6.jpg",
-    imageHint: "wedding cake"
-  },
-  {
-    id: "featured-cake-1",
-    description: "Velvety chocolate truffle cake",
-    imageUrl: "/chocklet-cake.jpg",
-    imageHint: "chocolate cake"
-  },
-  {
-    id: "featured-cake-2",
-    description: "Fresh strawberry cream cake",
-    imageUrl: "/cake5.jpg",
-    imageHint: "strawberry cake"
-  },
-  {
-    id: "pastry-1",
-    description: "Flaky buttery croissants",
-    imageUrl: "/pastry1.jpg",
-    imageHint: "croissant"
-  },
-  {
-    id: "cupcake-1",
-    description: "Assorted gourmet cupcakes",
-    imageUrl: "/cupcake1.jpg",
-    imageHint: "cupcakes"
-  },
-  {
-    id: "workshop-1",
-    description: "Baking workshop",
-    imageUrl: "/workshop1.jpg",
-    imageHint: "baking workshop"
-  },
-  {
-    id: "blog-1",
-    description: "Baking ingredients",
-    imageUrl: "/blog1.jpg",
-    imageHint: "baking ingredients"
-  },
-  {
-    id: "gallery-1",
-    description: "Modern cake design",
-    imageUrl: "/gal1.jpg",
-    imageHint: "modern cake"
-  },
-  {
-    id: "brownie",
-    description: "Sea salt brownie",
-    imageUrl: "/brownie.jpg",
-    imageHint: "brownie"
-  },
-  {
-    id: "bday-1",
-    description: "Birthday cake",
-    imageUrl: "/bday1.jpg",
-    imageHint: "birthday cake"
-  },
-  {
-    id: "bday-2",
-    description: "Kids cake",
-    imageUrl: "/bday2.jpg",
-    imageHint: "kids cake"
-  },
-  {
-    id: "wed-2",
-    description: "Wedding cake design",
-    imageUrl: "/wed2.jpg",
-    imageHint: "wedding cake"
-  },
-  {
-    id: "cust-2",
-    description: "Custom artistic cake",
-    imageUrl: "/cust2.jpg",
-    imageHint: "custom cake"
-  },
-  {
-    id: "bread-1",
-    description: "Artisan bread",
-    imageUrl: "/bread.jpg",
-    imageHint: "bread"
-  },
-  {
-    id: "choc-1",
-    description: "Chocolate",
-    imageUrl: "/choc.jpg",
-    imageHint: "chocolate"
-  },
-  {
-    id: "mac-1",
-    description: "French macarons",
-    imageUrl: "/mac.jpg",
-    imageHint: "macarons"
-  },
-  {
-    id: "rv-1",
-    description: "Red velvet",
-    imageUrl: "/rv.jpg",
-    imageHint: "red velvet"
-  }
-];
+// Direct mapping of IDs to local public folder paths
+// This ensures no lookup logic errors and easy maintenance
+export const BakeryImages: ImageMapping = {
+  "hero-cake": "/cake6.jpg",
+  "featured-cake-1": "/chocklet-cake.jpg",
+  "featured-cake-2": "/cake5.jpg",
+  "pastry-1": "/pastry1.jpg",
+  "cupcake-1": "/cupcake1.jpg",
+  "workshop-1": "/workshop1.jpg",
+  "blog-1": "/blog1.jpg",
+  "gallery-1": "/gal1.jpg",
+  "brownie": "/brownie.jpg",
+  "bday-1": "/bday1.jpg",
+  "bday-2": "/bday2.jpg",
+  "wed-2": "/wed2.jpg",
+  "cust-2": "/cust2.jpg",
+  "bread-1": "/bread.jpg",
+  "choc-1": "/choc.jpg",
+  "mac-1": "/mac.jpg",
+  "rv-1": "/rv.jpg",
+  "logo": "/logo.jpg"
+};
+
+// Helper to safely get an image path with a guaranteed fallback to logo
+export function getBakeryImage(id: string): string {
+  return BakeryImages[id] || BakeryImages["logo"] || "/logo.jpg";
+}
+
+// Keeping this for backward compatibility if needed, but components should migrate to getBakeryImage
+export const PlaceHolderImages = Object.entries(BakeryImages).map(([id, url]) => ({
+  id,
+  imageUrl: url,
+  description: id.replace(/-/g, ' '),
+  imageHint: id
+}));
