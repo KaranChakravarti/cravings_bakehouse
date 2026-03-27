@@ -5,25 +5,34 @@
 
 @layer base {
   :root {
-    --background: 327 24% 93%; /* #F2E9EE Light Pinkish Cream */
-    --foreground: 312 33% 15%;
-    --card: 0 0% 100%;
-    --card-foreground: 312 33% 15%;
+    --background: 30 15% 96%; /* Soft Off-White */
+    --foreground: 20 15% 10%; /* Deep Black-Brown */
+
+    --card: 0 0% 100%; /* Pure White */
+    --card-foreground: 20 15% 10%;
+
     --popover: 0 0% 100%;
-    --popover-foreground: 312 33% 15%;
-    --primary: 337 33% 65%; /* #C488A0 Muted Rose */
+    --popover-foreground: 20 15% 10%;
+
+    --primary: 25 35% 25%; /* Dark Brown */
     --primary-foreground: 0 0% 100%;
-    --secondary: 327 20% 85%;
-    --secondary-foreground: 312 33% 41%;
-    --muted: 327 15% 88%;
-    --muted-foreground: 312 10% 40%;
-    --accent: 312 33% 41%; /* #89457C Muted Plum */
+
+    --secondary: 30 20% 85%; /* Light Beige Brown */
+    --secondary-foreground: 25 30% 20%;
+
+    --muted: 30 15% 90%; /* Very Light Warm Gray */
+    --muted-foreground: 25 10% 35%;
+
+    --accent: 20 40% 35%; /* Rich Brown */
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 84.2% 60.2%;
+
+    --destructive: 0 70% 45%;
     --destructive-foreground: 0 0% 98%;
-    --border: 327 20% 85%;
-    --input: 327 20% 85%;
-    --ring: 337 33% 65%;
+
+    --border: 30 15% 80%;
+    --input: 30 15% 80%;
+    --ring: 25 35% 25%;
+
     --radius: 0.75rem;
   }
 }

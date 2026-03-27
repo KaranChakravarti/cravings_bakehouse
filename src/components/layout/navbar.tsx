@@ -14,7 +14,7 @@ const navItems = [
   { name: "Custom Cakes", href: "/custom-cakes" },
   { name: "Events & Blogs", href: "/events-blogs" },
   { name: "Gallery", href: "/gallery" },
-  { name: "Watch", href: "/watch" },
+ 
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
 ]

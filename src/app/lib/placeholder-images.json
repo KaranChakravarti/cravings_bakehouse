@@ -4,19 +4,19 @@
     {
       "id": "hero-cake",
       "description": "Elegant multi-tier wedding cake",
-      "imageUrl": "/hero-cake.jpg",
+      "imageUrl": "/cake6.jpg",
       "imageHint": "wedding cake"
     },
     {
       "id": "featured-cake-1",
       "description": "Chocolate truffle cake",
-      "imageUrl": "/cake1.jpg",
+      "imageUrl": "/chocklet-cake.jpg",
       "imageHint": "chocolate cake"
     },
     {
       "id": "featured-cake-2",
       "description": "Strawberry cream cake",
-      "imageUrl": "/cake2.jpg",
+      "imageUrl": "/cake5.jpg",
       "imageHint": "strawberry cake"
     },
     {
