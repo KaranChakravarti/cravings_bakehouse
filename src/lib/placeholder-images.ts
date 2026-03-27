@@ -1,28 +1,22 @@
-
-import imageData from '@/app/lib/placeholder-images.json';
+import { IMAGE_DATA, ImageId } from './placeholder-data';
 
 /**
- * Safely retrieves an image path from the centralized registry.
- * If the key is missing, it returns the logo as a fallback.
+ * Safely retrieves an image path from the local asset registry.
+ * Guarantees a non-empty string fallback to /logo.jpg.
  */
 export function getBakeryImage(id: string): string {
-  const image = imageData.placeholderImages.find(img => img.id === id);
-  if (!image || !image.imageUrl) {
-    const logo = imageData.placeholderImages.find(img => img.id === 'logo');
-    return logo?.imageUrl || "/logo.jpg";
-  }
-  return image.imageUrl;
+  const path = IMAGE_DATA[id as ImageId];
+  return path || "/logo.jpg";
 }
 
 /**
- * Registry used for components that need to map IDs to images.
+ * Registry for components mapping.
  */
-export const BakeryImages = imageData.placeholderImages.reduce((acc, img) => {
-  acc[img.id] = img.imageUrl;
-  return acc;
-}, {} as Record<string, string>);
+export const BakeryImages = IMAGE_DATA;
 
 /**
- * Legacy array support for iterating over images.
+ * Array support for iterating over images.
  */
-export const PlaceHolderImages = imageData.placeholderImages.filter(img => img.id !== 'logo');
+export const PlaceHolderImages = Object.entries(IMAGE_DATA)
+  .filter(([id]) => id !== 'logo')
+  .map(([id, url]) => ({ id, imageUrl: url }));
