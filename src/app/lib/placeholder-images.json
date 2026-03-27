@@ -102,6 +102,12 @@
       "description": "Red velvet pastry",
       "imageUrl": "/rv.jpg",
       "imageHint": "red velvet"
+    },
+    {
+      "id": "logo",
+      "description": "Cravings Logo",
+      "imageUrl": "/logo.jpg",
+      "imageHint": "bakery logo"
     }
   ]
 }

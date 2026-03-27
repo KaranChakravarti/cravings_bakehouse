@@ -1,3 +1,4 @@
+
 import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
@@ -24,6 +25,7 @@ export default function Home() {
           fill
           className="object-cover brightness-75"
           priority
+          data-ai-hint="wedding cake"
         />
         <div className="relative z-10 text-center text-white px-4 space-y-6 max-w-4xl">
           <h1 className="font-headline text-5xl md:text-7xl font-bold drop-shadow-lg animate-in fade-in slide-in-from-bottom-4 duration-1000">
@@ -90,6 +92,7 @@ export default function Home() {
                     alt={cake.name}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-110"
+                    data-ai-hint="bakery product"
                   />
                   <div className="absolute top-4 right-4 bg-accent text-white px-3 py-1 rounded-full text-sm font-bold">
                     {cake.price}
