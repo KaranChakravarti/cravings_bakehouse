@@ -14,8 +14,8 @@ const products = [
   { id: 2, name: "Fresh Fruit Gateau", category: "cakes", price: "₹1,800", desc: "Light sponge with fresh seasonal fruits.", image: PlaceHolderImages.find(i => i.id === 'featured-cake-2')?.imageUrl },
   { id: 3, name: "Butter Croissant", category: "pastries", price: "₹120", desc: "Flaky, buttery French classic.", image: PlaceHolderImages.find(i => i.id === 'pastry-1')?.imageUrl },
   { id: 4, name: "Blueberry Cupcake", category: "cupcakes", price: "₹95", desc: "Moist vanilla cake with blueberry filling.", image: PlaceHolderImages.find(i => i.id === 'cupcake-1')?.imageUrl },
-  { id: 5, name: "Sea Salt Brownie", category: "brownies", price: "₹150", desc: "Fudgy brownie with a hint of sea salt.", image: "https://picsum.photos/seed/brownie/400/400" },
-  { id: 6, name: "Red Velvet Pastry", category: "pastries", price: "₹180", desc: "Classic red velvet with cream cheese.", image: "https://picsum.photos/seed/rv/400/400" },
+  { id: 5, name: "Sea Salt Brownie", category: "brownies", price: "₹150", desc: "Fudgy brownie with a hint of sea salt.", image: PlaceHolderImages.find(i => i.id === 'brownie')?.imageUrl },
+  { id: 6, name: "Red Velvet Pastry", category: "pastries", price: "₹180", desc: "Classic red velvet with cream cheese.", image: PlaceHolderImages.find(i => i.id === 'rv-1')?.imageUrl },
 ]
 
 export default function MenuPage() {
@@ -55,7 +55,7 @@ function ProductCard({ product }: { product: any }) {
     <Card className="overflow-hidden group hover:shadow-xl transition-all border-none shadow-sm bg-white">
       <div className="relative h-60 overflow-hidden">
         <Image
-          src={product.image || "/placeholder.svg"}
+          src={product.image || "/logo.jpg"}
           alt={product.name}
           fill
           className="object-cover transition-transform group-hover:scale-110"

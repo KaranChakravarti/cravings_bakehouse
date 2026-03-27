@@ -48,6 +48,60 @@
       "description": "Modern cake design",
       "imageUrl": "/gal1.jpg",
       "imageHint": "modern cake"
+    },
+    {
+      "id": "brownie",
+      "description": "Sea salt brownie",
+      "imageUrl": "/brownie.jpg",
+      "imageHint": "brownie"
+    },
+    {
+      "id": "bday-1",
+      "description": "Birthday cake design",
+      "imageUrl": "/bday1.jpg",
+      "imageHint": "birthday cake"
+    },
+    {
+      "id": "bday-2",
+      "description": "Kids birthday cake",
+      "imageUrl": "/bday2.jpg",
+      "imageHint": "kids cake"
+    },
+    {
+      "id": "wed-2",
+      "description": "Traditional wedding cake",
+      "imageUrl": "/wed2.jpg",
+      "imageHint": "wedding cake"
+    },
+    {
+      "id": "cust-2",
+      "description": "Custom artistic cake",
+      "imageUrl": "/cust2.jpg",
+      "imageHint": "custom cake"
+    },
+    {
+      "id": "bread-1",
+      "description": "Artisan bread",
+      "imageUrl": "/bread.jpg",
+      "imageHint": "bread"
+    },
+    {
+      "id": "choc-1",
+      "description": "Chocolate ingredients",
+      "imageUrl": "/choc.jpg",
+      "imageHint": "chocolate"
+    },
+    {
+      "id": "mac-1",
+      "description": "French macarons",
+      "imageUrl": "/mac.jpg",
+      "imageHint": "macarons"
+    },
+    {
+      "id": "rv-1",
+      "description": "Red velvet pastry",
+      "imageUrl": "/rv.jpg",
+      "imageHint": "red velvet"
     }
   ]
 }

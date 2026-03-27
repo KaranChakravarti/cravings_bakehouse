@@ -8,11 +8,11 @@ import { Badge } from "@/components/ui/badge"
 
 const galleryItems = [
   { id: 1, category: "Wedding Cakes", image: PlaceHolderImages.find(i => i.id === 'hero-cake')?.imageUrl },
-  { id: 2, category: "Birthday Cakes", image: "https://picsum.photos/seed/bday1/800/800" },
+  { id: 2, category: "Birthday Cakes", image: PlaceHolderImages.find(i => i.id === 'bday-1')?.imageUrl },
   { id: 3, category: "Custom Designs", image: PlaceHolderImages.find(i => i.id === 'gallery-1')?.imageUrl },
-  { id: 4, category: "Wedding Cakes", image: "https://picsum.photos/seed/wed2/800/800" },
-  { id: 5, category: "Custom Designs", image: "https://picsum.photos/seed/cust2/800/800" },
-  { id: 6, category: "Birthday Cakes", image: "https://picsum.photos/seed/bday3/800/800" },
+  { id: 4, category: "Wedding Cakes", image: PlaceHolderImages.find(i => i.id === 'wed-2')?.imageUrl },
+  { id: 5, category: "Custom Designs", image: PlaceHolderImages.find(i => i.id === 'cust-2')?.imageUrl },
+  { id: 6, category: "Birthday Cakes", image: PlaceHolderImages.find(i => i.id === 'bday-2')?.imageUrl },
   { id: 7, category: "Cupcakes", image: PlaceHolderImages.find(i => i.id === 'cupcake-1')?.imageUrl },
   { id: 8, category: "Pastries", image: PlaceHolderImages.find(i => i.id === 'pastry-1')?.imageUrl },
 ]
@@ -48,7 +48,7 @@ export default function GalleryPage() {
         {filteredItems.map((item) => (
           <div key={item.id} className="group relative aspect-square rounded-2xl overflow-hidden cursor-pointer shadow-sm hover:shadow-2xl transition-all duration-500">
             <Image
-              src={item.image || ""}
+              src={item.image || "/logo.jpg"}
               alt={item.category}
               fill
               className="object-cover transition-transform duration-700 group-hover:scale-110"
