@@ -139,7 +139,7 @@ export default function Home() {
             <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-white rounded-full text-lg px-8">
               <Link href="/menu">Order Online</Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-accent rounded-full text-lg px-8">
+            <Button asChild variant="outline" size="lg" className="border-white text-black hover:bg-white hover:text-accent rounded-full text-lg px-8">
               <Link href="/contact">Contact Us</Link>
             </Button>
           </div>
