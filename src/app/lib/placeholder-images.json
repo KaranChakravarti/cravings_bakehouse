@@ -1,3 +1,4 @@
+
 {
   "placeholderImages": [
     {
@@ -69,7 +70,7 @@
     {
       "id": "wed-2",
       "description": "Bakery item",
-      "imageUrl": "/cake9.png",
+      "imageUrl": "/cake6.png",
       "imageHint": "wedding"
     },
     {

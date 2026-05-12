@@ -1,22 +1,28 @@
-import { IMAGE_DATA, ImageId } from './placeholder-data';
+
+import placeholderData from '@/app/lib/placeholder-images.json';
 
 /**
- * Safely retrieves an image path from the local asset registry.
- * Guarantees a non-empty string fallback to /logo.jpg.
+ * Safely retrieves an image path.
+ * If ImageKit is configured in .env, it will prepend the endpoint.
+ * Otherwise, it returns the local path from placeholder-images.json.
  */
 export function getBakeryImage(id: string): string {
-  const path = IMAGE_DATA[id as ImageId];
-  return path || "/logo.jpg";
+  const image = placeholderData.placeholderImages.find((img) => img.id === id);
+  const path = image?.imageUrl || "/cake6.png";
+  
+  const endpoint = process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT;
+  
+  if (endpoint && !path.startsWith('http')) {
+    // Ensure path doesn't have leading slash if endpoint ends with one or vice-versa
+    const cleanEndpoint = endpoint.endsWith('/') ? endpoint.slice(0, -1) : endpoint;
+    const cleanPath = path.startsWith('/') ? path : `/${path}`;
+    return `${cleanEndpoint}${cleanPath}`;
+  }
+
+  return path;
 }
 
 /**
- * Registry for components mapping.
+ * Registry for component iteration support.
  */
-export const BakeryImages = IMAGE_DATA;
-
-/**
- * Array support for iterating over images.
- */
-export const PlaceHolderImages = Object.entries(IMAGE_DATA)
-  .filter(([id]) => id !== 'logo')
-  .map(([id, url]) => ({ id, imageUrl: url }));
+export const PlaceHolderImages = placeholderData.placeholderImages;
