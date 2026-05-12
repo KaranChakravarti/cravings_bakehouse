@@ -8,13 +8,13 @@ import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs"
 
 const navItems = [
   { name: "Products", href: "/menu" },
   { name: "Custom Cakes", href: "/custom-cakes" },
   { name: "Events & Blogs", href: "/events-blogs" },
   { name: "Gallery", href: "/gallery" },
- 
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
 ]
@@ -54,9 +54,27 @@ export function Navbar() {
               {item.name}
             </Link>
           ))}
-          <Button asChild size="sm" className="bg-accent hover:bg-accent/90">
-            <Link href="/admin">Admin</Link>
-          </Button>
+          
+          <SignedIn>
+            <Link
+              href="/admin"
+              className={cn(
+                "text-sm font-medium transition-colors hover:text-primary",
+                pathname === "/admin" ? "text-primary font-bold" : "text-muted-foreground"
+              )}
+            >
+              Admin
+            </Link>
+            <UserButton afterSignOutUrl="/" />
+          </SignedIn>
+          
+          <SignedOut>
+            <SignInButton mode="modal">
+              <Button size="sm" className="bg-accent hover:bg-accent/90">
+                Staff Login
+              </Button>
+            </SignInButton>
+          </SignedOut>
         </div>
 
         {/* Mobile Menu Toggle */}
@@ -85,13 +103,25 @@ export function Navbar() {
                 {item.name}
               </Link>
             ))}
-            <Link
-              href="/admin"
-              className="text-lg font-medium text-accent"
-              onClick={() => setIsOpen(false)}
-            >
-              Admin Panel
-            </Link>
+            
+            <SignedIn>
+              <Link
+                href="/admin"
+                className="text-lg font-medium text-accent"
+                onClick={() => setIsOpen(false)}
+              >
+                Admin Panel
+              </Link>
+              <div className="pt-2">
+                <UserButton afterSignOutUrl="/" showName />
+              </div>
+            </SignedIn>
+            
+            <SignedOut>
+              <SignInButton mode="modal">
+                <Button className="w-full bg-accent">Staff Login</Button>
+              </SignInButton>
+            </SignedOut>
           </div>
         </div>
       )}
