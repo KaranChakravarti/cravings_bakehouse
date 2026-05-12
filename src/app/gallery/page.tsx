@@ -1,28 +1,25 @@
+
 "use client"
 
 import * as React from "react"
 import Image from "next/image"
 import { getBakeryImage } from "@/lib/placeholder-images"
 import { Badge } from "@/components/ui/badge"
-
-const galleryItems = [
-  { id: 1, category: "Wedding Cakes", imageId: 'hero-cake' },
-  { id: 2, category: "Birthday Cakes", imageId: 'bday-1' },
-  { id: 3, category: "Custom Designs", imageId: 'gallery-1' },
-  { id: 4, category: "Wedding Cakes", imageId: 'wed-2' },
-  { id: 5, category: "Custom Designs", imageId: 'cust-2' },
-  { id: 6, category: "Birthday Cakes", imageId: 'bday-2' },
-  { id: 7, category: "Cupcakes", imageId: 'cupcake-1' },
-  { id: 8, category: "Pastries", imageId: 'pastry-1' },
-]
+import { getGalleryItems } from "../actions/db-actions"
 
 export default function GalleryPage() {
+  const [items, setItems] = React.useState<any[]>([])
   const [filter, setFilter] = React.useState("All")
+  
+  React.useEffect(() => {
+    getGalleryItems().then(data => setItems(data as any[]))
+  }, [])
+
   const categories = ["All", "Wedding Cakes", "Birthday Cakes", "Custom Designs"]
 
   const filteredItems = filter === "All" 
-    ? galleryItems 
-    : galleryItems.filter(i => i.category === filter)
+    ? items 
+    : items.filter(i => i.category === filter)
 
   return (
     <div className="container mx-auto px-4 py-20">
@@ -49,7 +46,7 @@ export default function GalleryPage() {
         {filteredItems.map((item) => (
           <div key={item.id} className="group relative aspect-square rounded-2xl overflow-hidden cursor-pointer shadow-sm hover:shadow-2xl transition-all duration-500 bg-white">
             <Image
-              src={getBakeryImage(item.imageId)}
+              src={getBakeryImage(item.image_id)}
               alt={item.category}
               fill
               className="object-cover transition-transform duration-700 group-hover:scale-110"

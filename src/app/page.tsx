@@ -1,16 +1,16 @@
+
 import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Cake, Sparkles, Heart, Star } from "lucide-react"
 import { getBakeryImage } from "@/lib/placeholder-images"
+import { getProducts, getTestimonials } from "./actions/db-actions"
 
-export default function Home() {
-  const featuredCakes = [
-    { name: "Chocolate Truffle", price: "₹1,200", image: getBakeryImage('featured-cake-1') },
-    { name: "Strawberry Delight", price: "₹1,400", image: getBakeryImage('featured-cake-2') },
-    { name: "Vanilla Bean", price: "₹1,000", image: getBakeryImage('hero-cake') },
-  ]
+export default async function Home() {
+  const products = await getProducts();
+  const featuredCakes = (products as any[]).slice(0, 3);
+  const testimonials = await getTestimonials();
 
   const heroImage = getBakeryImage('hero-cake')
 
@@ -82,11 +82,11 @@ export default function Home() {
             </Button>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featuredCakes.map((cake, i) => (
+            {featuredCakes.map((cake: any, i) => (
               <Card key={i} className="overflow-hidden group border-none shadow-md hover:shadow-2xl transition-all duration-300">
                 <div className="relative h-64 overflow-hidden">
                   <Image
-                    src={cake.image}
+                    src={getBakeryImage(cake.image_id)}
                     alt={cake.name}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-110"
@@ -97,7 +97,7 @@ export default function Home() {
                 </div>
                 <CardContent className="p-6">
                   <h3 className="font-headline text-2xl font-bold mb-2 group-hover:text-primary transition-colors">{cake.name}</h3>
-                  <p className="text-muted-foreground text-sm font-body mb-4">Perfect balance of flavors with premium ingredients.</p>
+                  <p className="text-muted-foreground text-sm font-body mb-4">{cake.description}</p>
                   <Button className="w-full bg-secondary hover:bg-primary text-accent hover:text-white transition-colors rounded-full font-bold">
                     Add to Cart
                   </Button>
@@ -113,11 +113,7 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <h2 className="font-headline text-4xl font-bold text-center mb-16 text-accent">What Our Customers Say</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              { name: "Ananya Sharma", review: "The wedding cake was absolutely breathtaking! Everyone loved the flavor.", rating: 5 },
-              { name: "Rahul Varma", review: "Best brownies in Hyderabad. Period. They are so fudgy and delicious.", rating: 5 },
-              { name: "Sita Reddy", review: "My daughter's birthday cake was perfect. The custom design was spot on!", rating: 4 },
-            ].map((t, i) => (
+            {(testimonials as any[]).map((t, i) => (
               <div key={i} className="bg-white p-8 rounded-2xl shadow-sm border border-secondary italic font-body">
                 <div className="flex mb-4">
                   {[...Array(t.rating)].map((_, i) => <Star key={i} className="h-4 w-4 fill-primary text-primary" />)}
