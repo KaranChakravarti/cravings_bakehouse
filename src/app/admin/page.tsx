@@ -56,9 +56,9 @@ export default function AdminDashboard() {
     setIsDataLoading(true)
     try {
       const [p, e, b] = await Promise.all([getProducts(), getEvents(), getBlogs()])
-      setProducts(p)
-      setEvents(e)
-      setBlogs(b)
+      setProducts(p || [])
+      setEvents(e || [])
+      setBlogs(b || [])
     } catch (error) {
       toast({ title: "Error", description: "Failed to load database content.", variant: "destructive" })
     } finally {
@@ -98,7 +98,7 @@ export default function AdminDashboard() {
       category: formData.get("category") as string,
       price: formData.get("price") as string,
       description: formData.get("description") as string,
-      image_id: uploadedImageUrl || "cake2"
+      image_id: uploadedImageUrl || "hero-cake"
     }
 
     try {
@@ -153,14 +153,6 @@ export default function AdminDashboard() {
       loadData()
     } catch (error) {
       toast({ title: "Error", variant: "destructive" })
-    }
-  }
-
-  const handleDeleteProduct = async (id: number) => {
-    if (confirm("Are you sure?")) {
-      await deleteProduct(id)
-      loadData()
-      toast({ title: "Deleted" })
     }
   }
 
@@ -294,7 +286,7 @@ export default function AdminDashboard() {
                       <TableCell className="capitalize">{p.category}</TableCell>
                       <TableCell>{p.price}</TableCell>
                       <TableCell className="text-right">
-                        <Button variant="outline" size="icon" className="h-8 w-8 text-destructive" onClick={() => handleDeleteProduct(p.id)}><Trash className="h-4 w-4" /></Button>
+                        <Button variant="outline" size="icon" className="h-8 w-8 text-destructive" onClick={async () => { await deleteProduct(p.id); loadData(); }}><Trash className="h-4 w-4" /></Button>
                       </TableCell>
                     </TableRow>
                   ))}

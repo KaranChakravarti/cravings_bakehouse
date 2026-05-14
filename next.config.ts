@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
+  transpilePackages: ['imagekitio-next'],
   experimental: {
     serverActions: {
       bodySizeLimit: '10mb',

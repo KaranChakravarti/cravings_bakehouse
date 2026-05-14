@@ -22,8 +22,11 @@ const authenticator = async () => {
     }
 
     const data = await response.json();
-    const { signature, token, expire } = data;
-    return { signature, token, expire };
+    return { 
+      signature: data.signature, 
+      token: data.token, 
+      expire: data.expire 
+    };
   } catch (error: any) {
     throw new Error(`Authentication request failed: ${error.message}`);
   }
@@ -47,7 +50,6 @@ export default function UploadPage() {
   }
 
   const onSuccess = (res: any) => {
-    console.log("Upload Success:", res)
     setUploadedUrl(res.url)
     setIsUploading(false)
     setError(null)
@@ -90,13 +92,11 @@ export default function UploadPage() {
                     <>
                       <Loader2 className="w-12 h-12 mb-4 text-primary animate-spin" />
                       <p className="text-lg font-bold text-accent">Uploading to ImageKit...</p>
-                      <p className="text-sm text-muted-foreground mt-2">Please wait while we process your image.</p>
                     </>
                   ) : uploadedUrl ? (
                     <>
                       <CheckCircle2 className="w-12 h-12 mb-4 text-green-500" />
                       <p className="text-lg font-bold text-accent">Upload Complete!</p>
-                      <p className="text-sm text-muted-foreground mt-2">Click below to upload another one.</p>
                     </>
                   ) : error ? (
                     <>
