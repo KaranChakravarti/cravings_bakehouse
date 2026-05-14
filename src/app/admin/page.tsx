@@ -17,9 +17,15 @@ import { aiAdminContentAssistant } from "@/ai/flows/ai-admin-content-assistant-f
 import { useToast } from "@/hooks/use-toast"
 import { getProducts, getEvents, getBlogs, addProduct, addEvent, addBlog, deleteProduct, deleteEvent, deleteBlog } from "@/app/actions/db-actions"
 
-// Dynamically import ImageKit components to avoid build-time ESM resolution issues
-const IKContext = dynamic(() => import("imagekitio-next").then(mod => mod.IKContext), { ssr: false });
-const IKUpload = dynamic(() => import("imagekitio-next").then(mod => mod.IKUpload), { ssr: false });
+// Resilient dynamic imports for ImageKit components
+const IKContext = dynamic(
+  () => import("imagekitio-next").then((mod: any) => mod.IKContext || mod.default?.IKContext),
+  { ssr: false }
+);
+const IKUpload = dynamic(
+  () => import("imagekitio-next").then((mod: any) => mod.IKUpload || mod.default?.IKUpload),
+  { ssr: false }
+);
 
 const publicKey = process.env.NEXT_PUBLIC_IMAGEKIT_PUBLIC_KEY;
 const urlEndpoint = process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT;
