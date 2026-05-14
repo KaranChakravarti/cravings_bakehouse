@@ -9,17 +9,18 @@ import { Loader2, Upload, CheckCircle2, AlertCircle } from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
 import Image from "next/image"
 
-// Resilient dynamic imports for ImageKit components in Next.js 15 + Turbopack
-const IKContext = dynamic(
-  () => import("imagekitio-next").then((mod: any) => 
-    mod.IKContext || mod.ImageKitContext || mod.default?.IKContext || mod.default?.ImageKitContext
-  ),
+// Resilient dynamic imports for ImageKit components
+const ImageKitProvider = dynamic(
+  () => import("imagekitio-next").then((mod: any) => {
+    const component = mod.ImageKitProvider || mod.default?.ImageKitProvider || mod.IKContext || mod.default?.IKContext;
+    // If it's a Context object, we need its Provider component
+    return (component && component.Provider) ? component : component;
+  }),
   { ssr: false }
 );
+
 const IKUpload = dynamic(
-  () => import("imagekitio-next").then((mod: any) => 
-    mod.IKUpload || mod.ImageKitUpload || mod.default?.IKUpload || mod.default?.ImageKitUpload
-  ),
+  () => import("imagekitio-next").then((mod: any) => mod.IKUpload || mod.default?.IKUpload),
   { ssr: false }
 );
 
@@ -89,7 +90,7 @@ export default function UploadPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="p-8 space-y-8">
-          <IKContext
+          <ImageKitProvider
             publicKey={publicKey}
             urlEndpoint={urlEndpoint}
             authenticator={authenticator}
@@ -97,7 +98,7 @@ export default function UploadPage() {
             <div className="flex flex-col items-center justify-center">
               <label 
                 htmlFor="ik-upload-input" 
-                className={`flex flex-col items-center justify-center w-full h-64 border-2 border-dashed rounded-3xl cursor-pointer transition-all ${
+                className={`flex flex-col items-center justify-center w-full h-64 border-2 border-dashed rounded-3xl transition-all ${
                   isUploading ? "bg-muted cursor-not-allowed border-muted-foreground/30" : "bg-secondary/20 hover:bg-secondary/30 border-primary/30 hover:border-primary"
                 }`}
               >
@@ -139,7 +140,7 @@ export default function UploadPage() {
                 />
               </label>
             </div>
-          </IKContext>
+          </ImageKitProvider>
 
           {uploadedUrl && (
             <div className="mt-8 space-y-4 animate-in fade-in slide-in-from-top-4 duration-500">

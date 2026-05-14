@@ -17,17 +17,17 @@ import { aiAdminContentAssistant } from "@/ai/flows/ai-admin-content-assistant-f
 import { useToast } from "@/hooks/use-toast"
 import { getProducts, getEvents, getBlogs, addProduct, addEvent, addBlog, deleteProduct, deleteEvent, deleteBlog } from "@/app/actions/db-actions"
 
-// Resilient dynamic imports for ImageKit components in Next.js 15 + Turbopack
-const IKContext = dynamic(
-  () => import("imagekitio-next").then((mod: any) => 
-    mod.IKContext || mod.ImageKitContext || mod.default?.IKContext || mod.default?.ImageKitContext
-  ),
+// Resilient dynamic imports for ImageKit components
+const ImageKitProvider = dynamic(
+  () => import("imagekitio-next").then((mod: any) => {
+    const component = mod.ImageKitProvider || mod.default?.ImageKitProvider || mod.IKContext || mod.default?.IKContext;
+    return (component && component.Provider) ? component : component;
+  }),
   { ssr: false }
 );
+
 const IKUpload = dynamic(
-  () => import("imagekitio-next").then((mod: any) => 
-    mod.IKUpload || mod.ImageKitUpload || mod.default?.IKUpload || mod.default?.ImageKitUpload
-  ),
+  () => import("imagekitio-next").then((mod: any) => mod.IKUpload || mod.default?.IKUpload),
   { ssr: false }
 );
 
@@ -240,7 +240,7 @@ export default function AdminDashboard() {
                      </div>
                      <div className="space-y-2">
                         <Label>Product Image</Label>
-                        <IKContext publicKey={publicKey} urlEndpoint={urlEndpoint} authenticator={authenticator}>
+                        <ImageKitProvider publicKey={publicKey} urlEndpoint={urlEndpoint} authenticator={authenticator}>
                           <div className="flex items-center gap-4">
                             <label className="flex-1 cursor-pointer">
                                <div className={`border-2 border-dashed rounded-lg p-4 flex flex-col items-center justify-center transition-colors ${uploadedImageUrl ? 'bg-green-50 border-green-200' : 'bg-secondary/20 hover:bg-secondary/30'}`}>
@@ -261,7 +261,7 @@ export default function AdminDashboard() {
                                />
                             </label>
                           </div>
-                        </IKContext>
+                        </ImageKitProvider>
                      </div>
                    </div>
                    <DialogFooter>
@@ -336,7 +336,7 @@ export default function AdminDashboard() {
                        </div>
                        <div className="space-y-2">
                           <Label>Event Poster</Label>
-                          <IKContext publicKey={publicKey} urlEndpoint={urlEndpoint} authenticator={authenticator}>
+                          <ImageKitProvider publicKey={publicKey} urlEndpoint={urlEndpoint} authenticator={authenticator}>
                             <label className="block cursor-pointer">
                                <div className={`border-2 border-dashed rounded-lg p-4 flex flex-col items-center justify-center ${uploadedImageUrl ? 'bg-green-50 border-green-200' : 'bg-secondary/20'}`}>
                                   {isUploading ? <Loader2 className="h-6 w-6 animate-spin" /> : uploadedImageUrl ? <CheckCircle2 className="h-6 w-6 text-green-500" /> : <Upload className="h-6 w-6" />}
@@ -344,7 +344,7 @@ export default function AdminDashboard() {
                                </div>
                                <IKUpload onUploadStart={() => setIsUploading(true)} onSuccess={onUploadSuccess} onError={onUploadError} className="hidden" />
                             </label>
-                          </IKContext>
+                          </ImageKitProvider>
                        </div>
                      </div>
                      <DialogFooter>
