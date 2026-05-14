@@ -2,12 +2,16 @@
 "use client"
 
 import * as React from "react"
-import { IKContext, IKUpload } from "imagekitio-next"
+import dynamic from "next/dynamic"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Loader2, Upload, CheckCircle2, AlertCircle } from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
 import Image from "next/image"
+
+// Dynamically import ImageKit components to avoid build-time ESM resolution issues
+const IKContext = dynamic(() => import("imagekitio-next").then(mod => mod.IKContext), { ssr: false });
+const IKUpload = dynamic(() => import("imagekitio-next").then(mod => mod.IKUpload), { ssr: false });
 
 const publicKey = process.env.NEXT_PUBLIC_IMAGEKIT_PUBLIC_KEY;
 const urlEndpoint = process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT;

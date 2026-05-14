@@ -2,6 +2,7 @@
 "use client"
 
 import * as React from "react"
+import dynamic from "next/dynamic"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -11,11 +12,14 @@ import { Textarea } from "@/components/ui/textarea"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Plus, Trash, LayoutDashboard, Package, Calendar as CalendarIcon, FileText, Wand2, Loader2, RefreshCw, Upload, CheckCircle2 } from "lucide-react"
+import { Plus, Trash, LayoutDashboard, Wand2, Loader2, RefreshCw, Upload, CheckCircle2 } from "lucide-react"
 import { aiAdminContentAssistant } from "@/ai/flows/ai-admin-content-assistant-flow"
 import { useToast } from "@/hooks/use-toast"
 import { getProducts, getEvents, getBlogs, addProduct, addEvent, addBlog, deleteProduct, deleteEvent, deleteBlog } from "@/app/actions/db-actions"
-import { IKContext, IKUpload } from "imagekitio-next"
+
+// Dynamically import ImageKit components to avoid build-time ESM resolution issues
+const IKContext = dynamic(() => import("imagekitio-next").then(mod => mod.IKContext), { ssr: false });
+const IKUpload = dynamic(() => import("imagekitio-next").then(mod => mod.IKUpload), { ssr: false });
 
 const publicKey = process.env.NEXT_PUBLIC_IMAGEKIT_PUBLIC_KEY;
 const urlEndpoint = process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT;
