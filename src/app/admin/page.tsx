@@ -98,7 +98,7 @@ export default function AdminDashboard() {
       category: formData.get("category") as string,
       price: formData.get("price") as string,
       description: formData.get("description") as string,
-      image_id: uploadedImageUrl || "cake6"
+      image_id: uploadedImageUrl || "cake2"
     }
 
     try {
