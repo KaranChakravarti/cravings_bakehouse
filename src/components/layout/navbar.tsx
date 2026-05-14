@@ -17,6 +17,7 @@ const navItems = [
   { name: "Gallery", href: "/gallery" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
+  { name: "Upload", href: "/upload" },
 ]
 
 export function Navbar() {
@@ -70,7 +71,7 @@ export function Navbar() {
           
           <SignedOut>
             <SignInButton mode="modal">
-              <Button size="sm" className="bg-accent hover:bg-accent/90">
+              <Button size="sm" className="bg-accent hover:bg-accent/90 text-white">
                 Staff Login
               </Button>
             </SignInButton>
@@ -119,7 +120,7 @@ export function Navbar() {
             
             <SignedOut>
               <SignInButton mode="modal">
-                <Button className="w-full bg-accent">Staff Login</Button>
+                <Button className="w-full bg-accent text-white">Staff Login</Button>
               </SignInButton>
             </SignedOut>
           </div>
