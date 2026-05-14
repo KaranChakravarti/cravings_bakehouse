@@ -17,13 +17,17 @@ import { aiAdminContentAssistant } from "@/ai/flows/ai-admin-content-assistant-f
 import { useToast } from "@/hooks/use-toast"
 import { getProducts, getEvents, getBlogs, addProduct, addEvent, addBlog, deleteProduct, deleteEvent, deleteBlog } from "@/app/actions/db-actions"
 
-// Resilient dynamic imports for ImageKit components
+// Resilient dynamic imports for ImageKit components in Next.js 15 + Turbopack
 const IKContext = dynamic(
-  () => import("imagekitio-next").then((mod: any) => mod.IKContext || mod.default?.IKContext),
+  () => import("imagekitio-next").then((mod: any) => 
+    mod.IKContext || mod.ImageKitContext || mod.default?.IKContext || mod.default?.ImageKitContext
+  ),
   { ssr: false }
 );
 const IKUpload = dynamic(
-  () => import("imagekitio-next").then((mod: any) => mod.IKUpload || mod.default?.IKUpload),
+  () => import("imagekitio-next").then((mod: any) => 
+    mod.IKUpload || mod.ImageKitUpload || mod.default?.IKUpload || mod.default?.ImageKitUpload
+  ),
   { ssr: false }
 );
 
