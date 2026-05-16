@@ -1,4 +1,3 @@
-
 'use server';
 
 import pool, { initDb } from '@/lib/db';
@@ -15,32 +14,57 @@ async function ensureDb() {
 
 export async function getProducts() {
   await ensureDb();
-  const res = await pool.query('SELECT * FROM products ORDER BY id DESC');
-  return res.rows;
+  try {
+    const res = await pool.query('SELECT * FROM products ORDER BY id DESC');
+    return res.rows;
+  } catch (error) {
+    console.error('Error fetching products:', error);
+    return [];
+  }
 }
 
 export async function getEvents() {
   await ensureDb();
-  const res = await pool.query('SELECT * FROM events ORDER BY id DESC');
-  return res.rows;
+  try {
+    const res = await pool.query('SELECT * FROM events ORDER BY id DESC');
+    return res.rows;
+  } catch (error) {
+    console.error('Error fetching events:', error);
+    return [];
+  }
 }
 
 export async function getBlogs() {
   await ensureDb();
-  const res = await pool.query('SELECT * FROM blogs ORDER BY id DESC');
-  return res.rows;
+  try {
+    const res = await pool.query('SELECT * FROM blogs ORDER BY id DESC');
+    return res.rows;
+  } catch (error) {
+    console.error('Error fetching blogs:', error);
+    return [];
+  }
 }
 
 export async function getTestimonials() {
   await ensureDb();
-  const res = await pool.query('SELECT * FROM testimonials ORDER BY id DESC');
-  return res.rows;
+  try {
+    const res = await pool.query('SELECT * FROM testimonials ORDER BY id DESC');
+    return res.rows;
+  } catch (error) {
+    console.error('Error fetching testimonials:', error);
+    return [];
+  }
 }
 
 export async function getGalleryItems() {
   await ensureDb();
-  const res = await pool.query('SELECT * FROM gallery ORDER BY id DESC');
-  return res.rows;
+  try {
+    const res = await pool.query('SELECT * FROM gallery ORDER BY id DESC');
+    return res.rows;
+  } catch (error) {
+    console.error('Error fetching gallery items:', error);
+    return [];
+  }
 }
 
 export async function addProduct(product: { name: string, category: string, price: string, description: string, image_id: string }) {
