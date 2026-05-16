@@ -1,4 +1,3 @@
-
 "use client"
 
 import * as React from "react"
@@ -25,10 +24,12 @@ export function Navbar() {
   const pathname = usePathname()
   const { user } = useUser()
 
-  // Authorization check for the UI
-  const isAdmin = 
-    user?.primaryEmailAddress?.emailAddress === "kk296231555@gmail.com" || 
-    user?.publicMetadata?.role === "admin";
+  // Case-insensitive email check for admin privileges
+  const userEmail = user?.primaryEmailAddress?.emailAddress?.toLowerCase();
+  const userRole = user?.publicMetadata?.role;
+  const ADMIN_EMAIL = "kk296231555@gmail.com".toLowerCase();
+
+  const isAdmin = userEmail === ADMIN_EMAIL || userRole === "admin";
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">

@@ -1,4 +1,3 @@
-
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 
@@ -14,17 +13,17 @@ export default clerkMiddleware(async (auth, req) => {
     }
 
     // 2. Check for Admin privileges
-    // We check sessionClaims which contains the user's email and metadata
-    // Note: Ensure your Clerk Dashboard -> Sessions -> Edit Session Token 
-    // includes 'email' and 'public_metadata' for this to work perfectly.
-    const userEmail = session.sessionClaims?.email as string | undefined;
+    // sessionClaims contains the user's email and metadata if configured in Clerk Dashboard
+    const userEmail = (session.sessionClaims?.email as string | undefined)?.toLowerCase();
     const userRole = (session.sessionClaims?.metadata as any)?.role;
 
-    const isAdmin = userEmail === "kk296231555@gmail.com" || userRole === "admin";
+    const ADMIN_EMAIL = "kk296231555@gmail.com".toLowerCase();
+    const isAdmin = userEmail === ADMIN_EMAIL || userRole === "admin";
 
     if (!isAdmin) {
-      // Redirect unauthorized users to the home page
+      // Redirect unauthorized users to the home page with a query param
       const url = new URL("/", req.url);
+      url.searchParams.set("auth_error", "unauthorized");
       return NextResponse.redirect(url);
     }
   }
