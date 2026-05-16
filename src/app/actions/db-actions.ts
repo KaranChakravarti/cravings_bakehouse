@@ -1,69 +1,82 @@
+
 'use server';
 
-import db, { initDb } from '@/lib/db';
+import pool, { initDb } from '@/lib/db';
 import { revalidatePath } from 'next/cache';
 
-initDb();
+// Initialize DB connection and schema
+initDb().catch(console.error);
 
 export async function getProducts() {
-  return db.prepare('SELECT * FROM products ORDER BY id DESC').all();
+  const res = await pool.query('SELECT * FROM products ORDER BY id DESC');
+  return res.rows;
 }
 
 export async function getEvents() {
-  return db.prepare('SELECT * FROM events ORDER BY id DESC').all();
+  const res = await pool.query('SELECT * FROM events ORDER BY id DESC');
+  return res.rows;
 }
 
 export async function getBlogs() {
-  return db.prepare('SELECT * FROM blogs ORDER BY id DESC').all();
+  const res = await pool.query('SELECT * FROM blogs ORDER BY id DESC');
+  return res.rows;
 }
 
 export async function getTestimonials() {
-  return db.prepare('SELECT * FROM testimonials ORDER BY id DESC').all();
+  const res = await pool.query('SELECT * FROM testimonials ORDER BY id DESC');
+  return res.rows;
 }
 
 export async function getGalleryItems() {
-  return db.prepare('SELECT * FROM gallery ORDER BY id DESC').all();
+  const res = await pool.query('SELECT * FROM gallery ORDER BY id DESC');
+  return res.rows;
 }
 
 export async function addProduct(product: { name: string, category: string, price: string, description: string, image_id: string }) {
-  const insert = db.prepare('INSERT INTO products (name, category, price, description, image_id) VALUES (?, ?, ?, ?, ?)');
-  const result = insert.run(product.name, product.category, product.price, product.description, product.image_id);
+  const res = await pool.query(
+    'INSERT INTO products (name, category, price, description, image_id) VALUES ($1, $2, $3, $4, $5) RETURNING *',
+    [product.name, product.category, product.price, product.description, product.image_id]
+  );
   revalidatePath('/admin');
   revalidatePath('/menu');
   revalidatePath('/');
-  return result;
+  return res.rows[0];
 }
 
 export async function addEvent(event: { title: string, date: string, time: string, image_id: string }) {
-  const insert = db.prepare('INSERT INTO events (title, date, time, image_id) VALUES (?, ?, ?, ?)');
-  const result = insert.run(event.title, event.date, event.time, event.image_id);
+  const res = await pool.query(
+    'INSERT INTO events (title, date, time, image_id) VALUES ($1, $2, $3, $4) RETURNING *',
+    [event.title, event.date, event.time, event.image_id]
+  );
   revalidatePath('/admin');
   revalidatePath('/events-blogs');
-  return result;
+  return res.rows[0];
 }
 
 export async function addBlog(blog: { title: string, date: string, content: string, image_id: string }) {
-  const insert = db.prepare('INSERT INTO blogs (title, date, content, image_id) VALUES (?, ?, ?, ?)');
-  const result = insert.run(blog.title, blog.date, blog.content, blog.image_id);
+  const res = await pool.query(
+    'INSERT INTO blogs (title, date, content, image_id) VALUES ($1, $2, $3, $4) RETURNING *',
+    [blog.title, blog.date, blog.content, blog.image_id]
+  );
   revalidatePath('/admin');
   revalidatePath('/events-blogs');
-  return result;
+  return res.rows[0];
 }
 
 export async function deleteProduct(id: number) {
-  db.prepare('DELETE FROM products WHERE id = ?').run(id);
+  await pool.query('DELETE FROM products WHERE id = $1', [id]);
   revalidatePath('/admin');
   revalidatePath('/menu');
 }
 
 export async function deleteEvent(id: number) {
-  db.prepare('DELETE FROM events WHERE id = ?').run(id);
+  await pool.query('DELETE FROM events WHERE id = $1', [id]);
   revalidatePath('/admin');
   revalidatePath('/events-blogs');
 }
 
 export async function deleteBlog(id: number) {
-  db.prepare('DELETE FROM blogs WHERE id = ?').run(id);
+  await pool.query('DELETE FROM blogs WHERE id = $1', [id]);
   revalidatePath('/admin');
   revalidatePath('/events-blogs');
 }

@@ -1,87 +1,91 @@
 
-import Database from 'better-sqlite3';
-import path from 'path';
+import { Pool } from 'pg';
 
-const dbPath = path.join(process.cwd(), 'bakery.db');
-const db = new Database(dbPath);
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: {
+    rejectUnauthorized: false
+  }
+});
 
-// Initialize tables and seed data
-export function initDb() {
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS products (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      name TEXT NOT NULL,
-      category TEXT NOT NULL,
-      price TEXT NOT NULL,
-      description TEXT,
-      image_id TEXT
-    );
+export async function initDb() {
+  const client = await pool.connect();
+  try {
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS products (
+        id SERIAL PRIMARY KEY,
+        name TEXT NOT NULL,
+        category TEXT NOT NULL,
+        price TEXT NOT NULL,
+        description TEXT,
+        image_id TEXT
+      );
 
-    CREATE TABLE IF NOT EXISTS events (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      title TEXT NOT NULL,
-      date TEXT NOT NULL,
-      time TEXT NOT NULL,
-      image_id TEXT
-    );
+      CREATE TABLE IF NOT EXISTS events (
+        id SERIAL PRIMARY KEY,
+        title TEXT NOT NULL,
+        date TEXT NOT NULL,
+        time TEXT NOT NULL,
+        image_id TEXT
+      );
 
-    CREATE TABLE IF NOT EXISTS blogs (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      title TEXT NOT NULL,
-      date TEXT NOT NULL,
-      content TEXT,
-      image_id TEXT
-    );
+      CREATE TABLE IF NOT EXISTS blogs (
+        id SERIAL PRIMARY KEY,
+        title TEXT NOT NULL,
+        date TEXT NOT NULL,
+        content TEXT,
+        image_id TEXT
+      );
 
-    CREATE TABLE IF NOT EXISTS testimonials (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      name TEXT NOT NULL,
-      review TEXT NOT NULL,
-      rating INTEGER
-    );
+      CREATE TABLE IF NOT EXISTS testimonials (
+        id SERIAL PRIMARY KEY,
+        name TEXT NOT NULL,
+        review TEXT NOT NULL,
+        rating INTEGER
+      );
 
-    CREATE TABLE IF NOT EXISTS gallery (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      category TEXT NOT NULL,
-      image_id TEXT
-    );
-  `);
+      CREATE TABLE IF NOT EXISTS gallery (
+        id SERIAL PRIMARY KEY,
+        category TEXT NOT NULL,
+        image_id TEXT
+      );
+    `);
 
-  // Seed data if products table is empty
-  const productCount = db.prepare('SELECT COUNT(*) as count FROM products').get() as { count: number };
-  if (productCount.count === 0) {
-    const insertProduct = db.prepare('INSERT INTO products (name, category, price, description, image_id) VALUES (?, ?, ?, ?, ?)');
-    insertProduct.run("Belgian Chocolate Cake", "cakes", "₹1,500", "Rich and decadent dark chocolate layers.", "featured-cake-1");
-    insertProduct.run("Fresh Fruit Gateau", "cakes", "₹1,800", "Light sponge with fresh seasonal fruits.", "featured-cake-2");
-    insertProduct.run("Butter Croissant", "pastries", "₹120", "Flaky, buttery French classic.", "pastry-1");
-    insertProduct.run("Blueberry Cupcake", "cupcakes", "₹95", "Moist vanilla cake with blueberry filling.", "cupcake-1");
-    insertProduct.run("Sea Salt Brownie", "brownies", "₹150", "Fudgy brownie with a hint of sea salt.", "brownie");
-    insertProduct.run("Red Velvet Pastry", "pastries", "₹180", "Classic red velvet with cream cheese.", "rv-1");
+    // Seed data if products table is empty
+    const productCountResult = await client.query('SELECT COUNT(*) FROM products');
+    const productCount = parseInt(productCountResult.rows[0].count);
 
-    const insertEvent = db.prepare('INSERT INTO events (title, date, time, image_id) VALUES (?, ?, ?, ?)');
-    insertEvent.run("Cupcake Decorating Workshop", "June 15, 2024", "11:00 AM", "workshop-1");
-    insertEvent.run("Artisan Bread Making", "June 22, 2024", "2:00 PM", "bread-1");
+    if (productCount === 0) {
+      await client.query('INSERT INTO products (name, category, price, description, image_id) VALUES ($1, $2, $3, $4, $5)', ["Belgian Chocolate Cake", "cakes", "₹1,500", "Rich and decadent dark chocolate layers.", "featured-cake-1"]);
+      await client.query('INSERT INTO products (name, category, price, description, image_id) VALUES ($1, $2, $3, $4, $5)', ["Fresh Fruit Gateau", "cakes", "₹1,800", "Light sponge with fresh seasonal fruits.", "featured-cake-2"]);
+      await client.query('INSERT INTO products (name, category, price, description, image_id) VALUES ($1, $2, $3, $4, $5)', ["Butter Croissant", "pastries", "₹120", "Flaky, buttery French classic.", "pastry-1"]);
+      await client.query('INSERT INTO products (name, category, price, description, image_id) VALUES ($1, $2, $3, $4, $5)', ["Blueberry Cupcake", "cupcakes", "₹95", "Moist vanilla cake with blueberry filling.", "cupcake-1"]);
+      await client.query('INSERT INTO products (name, category, price, description, image_id) VALUES ($1, $2, $3, $4, $5)', ["Sea Salt Brownie", "brownies", "₹150", "Fudgy brownie with a hint of sea salt.", "brownie"]);
+      await client.query('INSERT INTO products (name, category, price, description, image_id) VALUES ($1, $2, $3, $4, $5)', ["Red Velvet Pastry", "pastries", "₹180", "Classic red velvet with cream cheese.", "rv-1"]);
 
-    const insertBlog = db.prepare('INSERT INTO blogs (title, date, content, image_id) VALUES (?, ?, ?, ?)');
-    insertBlog.run("5 Tips for the Perfect Fluffy Sponge", "May 12, 2024", "Learn the secrets to the perfect rise...", "blog-1");
-    insertBlog.run("Why We Use Belgian Chocolate", "May 20, 2024", "Quality matters when it comes to chocolate...", "choc-1");
-    insertBlog.run("The History of the Macaron", "June 01, 2024", "Discover where these colorful treats came from...", "mac-1");
+      await client.query('INSERT INTO events (title, date, time, image_id) VALUES ($1, $2, $3, $4)', ["Cupcake Decorating Workshop", "June 15, 2024", "11:00 AM", "workshop-1"]);
+      await client.query('INSERT INTO events (title, date, time, image_id) VALUES ($1, $2, $3, $4)', ["Artisan Bread Making", "June 22, 2024", "2:00 PM", "bread-1"]);
 
-    const insertTestimonial = db.prepare('INSERT INTO testimonials (name, review, rating) VALUES (?, ?, ?)');
-    insertTestimonial.run("Ananya Sharma", "The wedding cake was absolutely breathtaking! Everyone loved the flavor.", 5);
-    insertTestimonial.run("Rahul Varma", "Best brownies in Hyderabad. Period. They are so fudgy and delicious.", 5);
-    insertTestimonial.run("Sita Reddy", "My daughter's birthday cake was perfect. The custom design was spot on!", 4);
+      await client.query('INSERT INTO blogs (title, date, content, image_id) VALUES ($1, $2, $3, $4)', ["5 Tips for the Perfect Fluffy Sponge", "May 12, 2024", "Learn the secrets to the perfect rise...", "blog-1"]);
+      await client.query('INSERT INTO blogs (title, date, content, image_id) VALUES ($1, $2, $3, $4)', ["Why We Use Belgian Chocolate", "May 20, 2024", "Quality matters when it comes to chocolate...", "choc-1"]);
+      await client.query('INSERT INTO blogs (title, date, content, image_id) VALUES ($1, $2, $3, $4)', ["The History of the Macaron", "June 01, 2024", "Discover where these colorful treats came from...", "mac-1"]);
 
-    const insertGallery = db.prepare('INSERT INTO gallery (category, image_id) VALUES (?, ?)');
-    insertGallery.run("Wedding Cakes", "hero-cake");
-    insertGallery.run("Birthday Cakes", "bday-1");
-    insertGallery.run("Custom Designs", "gallery-1");
-    insertGallery.run("Wedding Cakes", "wed-2");
-    insertGallery.run("Custom Designs", "cust-2");
-    insertGallery.run("Birthday Cakes", "bday-2");
-    insertGallery.run("Cupcakes", "cupcake-1");
-    insertGallery.run("Pastries", "pastry-1");
+      await client.query('INSERT INTO testimonials (name, review, rating) VALUES ($1, $2, $3)', ["Ananya Sharma", "The wedding cake was absolutely breathtaking! Everyone loved the flavor.", 5);
+      await client.query('INSERT INTO testimonials (name, review, rating) VALUES ($1, $2, $3)', ["Rahul Varma", "Best brownies in Hyderabad. Period. They are so fudgy and delicious.", 5);
+      await client.query('INSERT INTO testimonials (name, review, rating) VALUES ($1, $2, $3)', ["Sita Reddy", "My daughter's birthday cake was perfect. The custom design was spot on!", 4);
+
+      await client.query('INSERT INTO gallery (category, image_id) VALUES ($1, $2)', ["Wedding Cakes", "hero-cake"]);
+      await client.query('INSERT INTO gallery (category, image_id) VALUES ($1, $2)', ["Birthday Cakes", "bday-1"]);
+      await client.query('INSERT INTO gallery (category, image_id) VALUES ($1, $2)', ["Custom Designs", "gallery-1"]);
+      await client.query('INSERT INTO gallery (category, image_id) VALUES ($1, $2)', ["Wedding Cakes", "wed-2"]);
+      await client.query('INSERT INTO gallery (category, image_id) VALUES ($1, $2)', ["Custom Designs", "cust-2"]);
+      await client.query('INSERT INTO gallery (category, image_id) VALUES ($1, $2)', ["Birthday Cakes", "bday-2"]);
+      await client.query('INSERT INTO gallery (category, image_id) VALUES ($1, $2)', ["Cupcakes", "cupcake-1"]);
+      await client.query('INSERT INTO gallery (category, image_id) VALUES ($1, $2)', ["Pastries", "pastry-1"]);
+    }
+  } finally {
+    client.release();
   }
 }
 
-export default db;
+export default pool;
