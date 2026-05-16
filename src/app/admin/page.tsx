@@ -20,8 +20,8 @@ import { getProducts, getEvents, getBlogs, addProduct, addEvent, addBlog, delete
 // Resilient dynamic imports for ImageKit components
 const ImageKitProvider = dynamic(
   () => import("imagekitio-next").then((mod: any) => {
-    const component = mod.ImageKitProvider || mod.default?.ImageKitProvider || mod.IKContext || mod.default?.IKContext;
-    return (component && component.Provider) ? component : component;
+    const component = mod.ImageKitProvider || mod.default?.ImageKitProvider || mod.ImageKitContext?.Provider || mod.IKContext?.Provider || mod.default?.IKContext?.Provider;
+    return component;
   }),
   { ssr: false }
 );
@@ -112,7 +112,7 @@ export default function AdminDashboard() {
       category: formData.get("category") as string,
       price: formData.get("price") as string,
       description: formData.get("description") as string,
-      image_id: uploadedImageUrl || "cake6"
+      image_id: uploadedImageUrl || "hero-cake"
     }
 
     try {
@@ -133,7 +133,7 @@ export default function AdminDashboard() {
       title: formData.get("title") as string,
       date: formData.get("date") as string,
       time: formData.get("time") as string,
-      image_id: uploadedImageUrl || "workshop1"
+      image_id: uploadedImageUrl || "workshop-1"
     }
 
     try {
@@ -149,7 +149,7 @@ export default function AdminDashboard() {
 
   const handlePublishBlog = async () => {
     if (!blogTitle || !generatedBlog) {
-      toast({ title: "Missing Information", variant: "destructive" })
+      toast({ title: "Missing Information", description: "Title and content are required.", variant: "destructive" })
       return
     }
 
@@ -158,7 +158,7 @@ export default function AdminDashboard() {
         title: blogTitle,
         date: new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
         content: generatedBlog,
-        image_id: uploadedImageUrl || "blog1"
+        image_id: uploadedImageUrl || "blog-1"
       })
       toast({ title: "Blog Published!" })
       setBlogTitle("")
@@ -420,7 +420,7 @@ export default function AdminDashboard() {
                     <Label htmlFor="blogContext">What's the topic?</Label>
                     <Textarea 
                       id="blogContext"
-                      placeholder="e.g. Tips for baking the perfect red velvet cake or our new shop opening in Banjara Hills..." 
+                      placeholder="e.g. Tips for baking the perfect red velvet cake..." 
                       className="min-h-[120px] bg-secondary/10"
                       value={blogContext} 
                       onChange={(e) => setBlogContext(e.target.value)} 
