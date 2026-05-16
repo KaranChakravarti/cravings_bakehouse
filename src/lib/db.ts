@@ -70,9 +70,9 @@ export async function initDb() {
       await client.query('INSERT INTO blogs (title, date, content, image_id) VALUES ($1, $2, $3, $4)', ["Why We Use Belgian Chocolate", "May 20, 2024", "Quality matters when it comes to chocolate...", "choc-1"]);
       await client.query('INSERT INTO blogs (title, date, content, image_id) VALUES ($1, $2, $3, $4)', ["The History of the Macaron", "June 01, 2024", "Discover where these colorful treats came from...", "mac-1"]);
 
-      await client.query('INSERT INTO testimonials (name, review, rating) VALUES ($1, $2, $3)', ["Ananya Sharma", "The wedding cake was absolutely breathtaking! Everyone loved the flavor.", 5);
-      await client.query('INSERT INTO testimonials (name, review, rating) VALUES ($1, $2, $3)', ["Rahul Varma", "Best brownies in Hyderabad. Period. They are so fudgy and delicious.", 5);
-      await client.query('INSERT INTO testimonials (name, review, rating) VALUES ($1, $2, $3)', ["Sita Reddy", "My daughter's birthday cake was perfect. The custom design was spot on!", 4);
+      await client.query('INSERT INTO testimonials (name, review, rating) VALUES ($1, $2, $3)', ["Ananya Sharma", "The wedding cake was absolutely breathtaking! Everyone loved the flavor.", 5]);
+      await client.query('INSERT INTO testimonials (name, review, rating) VALUES ($1, $2, $3)', ["Rahul Varma", "Best brownies in Hyderabad. Period. They are so fudgy and delicious.", 5]);
+      await client.query('INSERT INTO testimonials (name, review, rating) VALUES ($1, $2, $3)', ["Sita Reddy", "My daughter's birthday cake was perfect. The custom design was spot on!", 4]);
 
       await client.query('INSERT INTO gallery (category, image_id) VALUES ($1, $2)', ["Wedding Cakes", "hero-cake"]);
       await client.query('INSERT INTO gallery (category, image_id) VALUES ($1, $2)', ["Birthday Cakes", "bday-1"]);
