@@ -8,7 +8,7 @@ import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs"
+import { SignedIn, SignedOut, SignInButton, UserButton, useUser } from "@clerk/nextjs"
 
 const navItems = [
   { name: "Products", href: "/menu" },
@@ -23,6 +23,12 @@ const navItems = [
 export function Navbar() {
   const [isOpen, setIsOpen] = React.useState(false)
   const pathname = usePathname()
+  const { user } = useUser()
+
+  // Authorization check for the UI
+  const isAdmin = 
+    user?.primaryEmailAddress?.emailAddress === "kk296231555@gmail.com" || 
+    user?.publicMetadata?.role === "admin";
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -57,15 +63,17 @@ export function Navbar() {
           ))}
           
           <SignedIn>
-            <Link
-              href="/admin"
-              className={cn(
-                "text-sm font-medium transition-colors hover:text-primary",
-                pathname === "/admin" ? "text-primary font-bold" : "text-muted-foreground"
-              )}
-            >
-              Admin
-            </Link>
+            {isAdmin && (
+              <Link
+                href="/admin"
+                className={cn(
+                  "text-sm font-medium transition-colors hover:text-primary",
+                  pathname === "/admin" ? "text-primary font-bold" : "text-muted-foreground"
+                )}
+              >
+                Admin
+              </Link>
+            )}
             <UserButton afterSignOutUrl="/" />
           </SignedIn>
           
@@ -106,13 +114,15 @@ export function Navbar() {
             ))}
             
             <SignedIn>
-              <Link
-                href="/admin"
-                className="text-lg font-medium text-accent"
-                onClick={() => setIsOpen(false)}
-              >
-                Admin Panel
-              </Link>
+              {isAdmin && (
+                <Link
+                  href="/admin"
+                  className="text-lg font-medium text-accent"
+                  onClick={() => setIsOpen(false)}
+                >
+                  Admin Panel
+                </Link>
+              )}
               <div className="pt-2">
                 <UserButton afterSignOutUrl="/" showName />
               </div>
