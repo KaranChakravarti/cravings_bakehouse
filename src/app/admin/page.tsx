@@ -12,10 +12,11 @@ import { Textarea } from "@/components/ui/textarea"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Plus, Trash, LayoutDashboard, Wand2, Loader2, RefreshCw, Upload, CheckCircle2, Calendar, FileText, ShoppingBag } from "lucide-react"
+import { Plus, Trash, LayoutDashboard, Wand2, Loader2, RefreshCw, Upload, CheckCircle2, Calendar, FileText, ShoppingBag, LogOut } from "lucide-react"
 import { aiAdminContentAssistant } from "@/ai/flows/ai-admin-content-assistant-flow"
 import { useToast } from "@/hooks/use-toast"
 import { getProducts, getEvents, getBlogs, addProduct, addEvent, addBlog, deleteProduct, deleteEvent, deleteBlog } from "@/app/actions/db-actions"
+import { logoutAdmin } from "@/app/actions/auth-actions"
 
 // Resilient dynamic imports for ImageKit components
 const ImageKitProvider = dynamic(
@@ -196,8 +197,11 @@ export default function AdminDashboard() {
             </div>
           </div>
           <div className="flex items-center gap-3">
-             <Button variant="outline" onClick={loadData} disabled={isDataLoading} className="rounded-full">
+             <Button variant="outline" onClick={loadData} disabled={isDataLoading} className="rounded-full bg-white">
                 <RefreshCw className={`h-4 w-4 mr-2 ${isDataLoading ? 'animate-spin' : ''}`} /> Sync Data
+             </Button>
+             <Button variant="destructive" onClick={() => logoutAdmin()} className="rounded-full shadow-lg">
+                <LogOut className="h-4 w-4 mr-2" /> Logout
              </Button>
           </div>
         </div>
@@ -239,9 +243,6 @@ export default function AdminDashboard() {
                       <div className="grid gap-2">
                         <Label htmlFor="category">Category</Label>
                         <Select name="category" defaultValue="cakes">
-                          <SelectTrigger>
-                            <SelectValue placeholder="Select category" />
-                          </SelectTrigger>
                           <SelectContent>
                             <SelectItem value="cakes">Cakes</SelectItem>
                             <SelectItem value="pastries">Pastries</SelectItem>

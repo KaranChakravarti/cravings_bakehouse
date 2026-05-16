@@ -1,13 +1,13 @@
+
 "use client"
 
 import * as React from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
-import { Menu, X } from "lucide-react"
+import { Menu, X, ShieldCheck } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { SignedIn, SignedOut, SignInButton, UserButton, useUser } from "@clerk/nextjs"
 
 const navItems = [
   { name: "Products", href: "/menu" },
@@ -22,14 +22,6 @@ const navItems = [
 export function Navbar() {
   const [isOpen, setIsOpen] = React.useState(false)
   const pathname = usePathname()
-  const { user } = useUser()
-
-  // Case-insensitive email check for admin privileges
-  const userEmail = user?.primaryEmailAddress?.emailAddress?.toLowerCase();
-  const userRole = user?.publicMetadata?.role;
-  const ADMIN_EMAIL = "kk296231555@gmail.com".toLowerCase();
-
-  const isAdmin = userEmail === ADMIN_EMAIL || userRole === "admin";
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -63,28 +55,11 @@ export function Navbar() {
             </Link>
           ))}
           
-          <SignedIn>
-            {isAdmin && (
-              <Link
-                href="/admin"
-                className={cn(
-                  "text-sm font-medium transition-colors hover:text-primary",
-                  pathname === "/admin" ? "text-primary font-bold" : "text-muted-foreground"
-                )}
-              >
-                Admin
-              </Link>
-            )}
-            <UserButton afterSignOutUrl="/" />
-          </SignedIn>
-          
-          <SignedOut>
-            <SignInButton mode="modal">
-              <Button size="sm" className="bg-accent hover:bg-accent/90 text-white">
-                Staff Login
-              </Button>
-            </SignInButton>
-          </SignedOut>
+          <Button asChild size="sm" variant="outline" className="border-accent text-accent hover:bg-accent hover:text-white rounded-full">
+            <Link href="/admin">
+              <ShieldCheck className="h-4 w-4 mr-2" /> Admin Panel
+            </Link>
+          </Button>
         </div>
 
         {/* Mobile Menu Toggle */}
@@ -114,26 +89,13 @@ export function Navbar() {
               </Link>
             ))}
             
-            <SignedIn>
-              {isAdmin && (
-                <Link
-                  href="/admin"
-                  className="text-lg font-medium text-accent"
-                  onClick={() => setIsOpen(false)}
-                >
-                  Admin Panel
-                </Link>
-              )}
-              <div className="pt-2">
-                <UserButton afterSignOutUrl="/" showName />
-              </div>
-            </SignedIn>
-            
-            <SignedOut>
-              <SignInButton mode="modal">
-                <Button className="w-full bg-accent text-white">Staff Login</Button>
-              </SignInButton>
-            </SignedOut>
+            <Link
+              href="/admin"
+              className="text-lg font-medium text-accent flex items-center"
+              onClick={() => setIsOpen(false)}
+            >
+              <ShieldCheck className="h-5 w-5 mr-2" /> Admin Panel
+            </Link>
           </div>
         </div>
       )}
